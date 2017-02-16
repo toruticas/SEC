@@ -1,0 +1,53 @@
+# docs: http://rubocop.readthedocs.io/en/latest/
+# example: https://github.com/bbatsov/rubocop/blob/master/config/default.yml
+#          https://gist.github.com/jhass/a5ae80d87f18e53e7b56
+
+AllCops:
+  Excludes:
+    - bin/**
+    - config/**/*
+    - db/**
+    - lib/**
+    - test/**
+    - Gemfile*
+    - Rakefile
+    - config.ru
+
+Documentation:
+  Enabled: false
+
+Metrics/LineLength:
+  Max: 120
+Metrics/MethodLength:
+  Max: 20
+Metrics/ClassLength:
+  Max: 1500
+
+Style/StringLiterals:
+  EnforcedStyle: double_quotes
+Style/SymbolArray:
+  Enabled: true
+Style/AlignHash:
+  EnforcedHashRocketStyle: table
+  EnforcedColonStyle: table
+Style/CollectionMethods:
+  Enabled: true
+  PreferredMethods:
+    reduce: "inject"
+Style/MethodDefParentheses:
+  Enabled: false
+
+
+
+# Either allow this style or don't. Marking it as safe with parenthesis
+# is silly. Let's try to live without them for now.
+Style/ParenthesesAroundCondition:
+  AllowSafeAssignment: false
+Lint/AssignmentInCondition:
+  AllowSafeAssignment: false
+
+Style/SpaceInsideBlockBraces:
+  # The space here provides no real gain in readability while consuming
+  # horizontal space that could be used for a better parameter name.
+  # Also {| differentiates better from a hash than { | does.
+  SpaceBeforeBlockParameters: false
