@@ -1,4 +1,4 @@
-require 'test_helper'
+require "test_helper"
 
 class EventsControllerTest < ActionDispatch::IntegrationTest
   setup do
@@ -16,8 +16,14 @@ class EventsControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "should create event" do
-    assert_difference('Event.count') do
-      post events_url, params: { event: { address: @event.address, edition: @event.edition, eesc_link: @event.eesc_link, end_at: @event.end_at, fb_link: @event.fb_link, in_link: @event.in_link, mail_link: @event.mail_link, name: @event.name, start_at: @event.start_at } }
+    assert_difference("Event.count") do
+      post events_url, params: {
+        event: {
+          address: @event.address, edition: @event.edition, eesc_link: @event.eesc_link,
+          end_at: @event.end_at, fb_link: @event.fb_link, in_link: @event.in_link,
+          mail_link: @event.mail_link, name: @event.name, start_at: @event.start_at
+        }
+      }
     end
 
     assert_redirected_to event_url(Event.last)
@@ -34,12 +40,18 @@ class EventsControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "should update event" do
-    patch event_url(@event), params: { event: { address: @event.address, edition: @event.edition, eesc_link: @event.eesc_link, end_at: @event.end_at, fb_link: @event.fb_link, in_link: @event.in_link, mail_link: @event.mail_link, name: @event.name, start_at: @event.start_at } }
+    patch event_url(@event), params: {
+      event: {
+        address: @event.address, edition: @event.edition, eesc_link: @event.eesc_link,
+        end_at: @event.end_at, fb_link: @event.fb_link, in_link: @event.in_link,
+        mail_link: @event.mail_link, name: @event.name, start_at: @event.start_at
+      }
+    }
     assert_redirected_to event_url(@event)
   end
 
   test "should destroy event" do
-    assert_difference('Event.count', -1) do
+    assert_difference("Event.count", -1) do
       delete event_url(@event)
     end
 
