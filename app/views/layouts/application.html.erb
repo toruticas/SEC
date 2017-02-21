@@ -9,6 +9,20 @@
   </head>
 
   <body>
+    <%= nav_bar fixed: :top, brand: "SEC", brand_link: root_path, responsive: true do %>
+      <%= menu_group pull: :right do %>
+        <%= menu_item "About", root_path %>
+        <%= menu_item "Schedule", root_path %>
+        <%= menu_item "Partners", root_path %>
+        <%= menu_item "Contact", root_path %>
+        <%= menu_item "Old Editions", root_path %>
+      <% end %>
+    <% end %>
+
     <%= yield %>
+
+    <footer class="container-fluid">
+      Footer description
+    </footer>
   </body>
 </html>
