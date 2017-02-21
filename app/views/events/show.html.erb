@@ -1,0 +1,49 @@
+<p id="notice"><%= notice %></p>
+
+<p>
+  <strong>Name:</strong>
+  <%= @event.name %>
+</p>
+
+<p>
+  <strong>Edition:</strong>
+  <%= @event.edition %>
+</p>
+
+<p>
+  <strong>Start at:</strong>
+  <%= @event.start_at %>
+</p>
+
+<p>
+  <strong>End at:</strong>
+  <%= @event.end_at %>
+</p>
+
+<p>
+  <strong>Address:</strong>
+  <%= @event.address %>
+</p>
+
+<p>
+  <strong>Fb link:</strong>
+  <%= @event.fb_link %>
+</p>
+
+<p>
+  <strong>In link:</strong>
+  <%= @event.in_link %>
+</p>
+
+<p>
+  <strong>Mail link:</strong>
+  <%= @event.mail_link %>
+</p>
+
+<p>
+  <strong>Eesc link:</strong>
+  <%= @event.eesc_link %>
+</p>
+
+<%= link_to 'Edit', edit_event_path(@event) %> |
+<%= link_to 'Back', events_path %>

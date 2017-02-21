@@ -1,0 +1,23 @@
+# Read about fixtures at http://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  name: MyString
+  edition: 1
+  start_at: 2017-02-20 21:12:42
+  end_at: 2017-02-20 21:12:42
+  address: MyText
+  fb_link: MyString
+  in_link: MyString
+  mail_link: MyString
+  eesc_link: MyString
+
+two:
+  name: MyString
+  edition: 1
+  start_at: 2017-02-20 21:12:42
+  end_at: 2017-02-20 21:12:42
+  address: MyText
+  fb_link: MyString
+  in_link: MyString
+  mail_link: MyString
+  eesc_link: MyString

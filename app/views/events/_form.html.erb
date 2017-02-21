@@ -1,0 +1,62 @@
+<%= form_for(event) do |f| %>
+  <% if event.errors.any? %>
+    <div id="error_explanation">
+      <h2><%= pluralize(event.errors.count, "error") %> prohibited this event from being saved:</h2>
+
+      <ul>
+      <% event.errors.full_messages.each do |message| %>
+        <li><%= message %></li>
+      <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="field">
+    <%= f.label :name %>
+    <%= f.text_field :name %>
+  </div>
+
+  <div class="field">
+    <%= f.label :edition %>
+    <%= f.number_field :edition %>
+  </div>
+
+  <div class="field">
+    <%= f.label :start_at %>
+    <%= f.datetime_select :start_at %>
+  </div>
+
+  <div class="field">
+    <%= f.label :end_at %>
+    <%= f.datetime_select :end_at %>
+  </div>
+
+  <div class="field">
+    <%= f.label :address %>
+    <%= f.text_area :address %>
+  </div>
+
+  <div class="field">
+    <%= f.label :fb_link %>
+    <%= f.text_field :fb_link %>
+  </div>
+
+  <div class="field">
+    <%= f.label :in_link %>
+    <%= f.text_field :in_link %>
+  </div>
+
+  <div class="field">
+    <%= f.label :mail_link %>
+    <%= f.text_field :mail_link %>
+  </div>
+
+  <div class="field">
+    <%= f.label :eesc_link %>
+    <%= f.text_field :eesc_link %>
+  </div>
+
+  <div class="actions">
+    <%= f.submit %>
+  </div>
+<% end %>
