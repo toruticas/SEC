@@ -6,19 +6,6 @@
 - Gerar virtual host para desenvolvimento
 - Gerar virtual host para produção
 
-# Scaffold e layout
-- Instalar o rbenv, rails e mysql no ambiente local
-- Iniciar a aplicação
-- Iniciar aplicação
-- Escrever a primeira rota
-- Instalar rubocop
-- Instalar bootstrap
-- Criar Navbar(sem estilos) e Footer(vazio com min-heigth 300px)
-
-# Home page
-- Criar um modelo da edição com o "name, edition, start_at, end_at address, geolocation, fb_link, in_link, mail_link, eesc_link" e uma lista de fotos
-- A home page é a index para a edição atual da sec
-- Criar a lista de fotos com o slideshow/carrousel
 
 # About page
 - Modelo com uma lista de subseções, sendo uma delas a principal
@@ -48,5 +35,7 @@
 - Modelo com "name, logo, link, description, position, rowsize, colsize"
 - Adicionar migration no evento para texto de agradecimento
 - Ao clicar na empresa abrir o modal com as informações
+- A ideia é que exista um grid de 6 colunas
+- exemplos: http://www.jqueryscript.net/demo/Responsive-Fluid-Drag-and-Drop-Grid-Layout-with-jQuery-gridstack-js
 
 #

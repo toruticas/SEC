@@ -1,0 +1,26 @@
+<p id="notice"><%= notice %></p>
+
+<h1>Parceiros da SEC</h1>
+
+<table>
+  <% col_count = 0 %>
+  <% @partners.each_with_index do |record, index| %>
+    <% if col_count % 5 == 0 %>
+      <tr>
+    <% end %>
+
+    <td rowspan="<%= record.rowsize %>" colspan="<%= record.colsize %>">
+      <%= image_tag record.logo %>
+    </td>
+
+    <% col_count += record.colsize %>
+
+    <% if col_count % 5 == 0 %>
+      </tr>
+    <% end %>
+  <% end %>
+</table>
+
+<% @partners.each_with_index do |record, index| %>
+  <%#= image_tag record.logo %>
+<% end %>

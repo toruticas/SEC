@@ -1,0 +1,19 @@
+# Read about fixtures at http://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  name: MyString
+  logo: MyString
+  link: MyString
+  description: MyText
+  rowsize: 1
+  colsize: 1
+  event_id: 1
+
+two:
+  name: MyString
+  logo: MyString
+  link: MyString
+  description: MyText
+  rowsize: 1
+  colsize: 1
+  event_id: 1

@@ -22,6 +22,9 @@ gem "twitter-bootstrap-rails"
 
 
 gem 'carrierwave', '~> 1.0'
+gem "font-awesome-rails"
+
+
 
 # Use jquery as the JavaScript library
 gem 'jquery-rails'

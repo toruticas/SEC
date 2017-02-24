@@ -12,6 +12,7 @@
  *
  *= require_tree .
  *= require_self
+ *= require font-awesome
  */
 
 body {
@@ -24,4 +25,8 @@ footer {
   height: 200px;
   background: black;
   color: white;
+}
+
+.carousel-inner img {
+  width: 100%;
 }

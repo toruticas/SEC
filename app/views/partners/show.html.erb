@@ -1,0 +1,39 @@
+<p id="notice"><%= notice %></p>
+
+<p>
+  <strong>Name:</strong>
+  <%= @partner.name %>
+</p>
+
+<p>
+  <strong>Logo:</strong>
+  <%= @partner.logo %>
+</p>
+
+<p>
+  <strong>Link:</strong>
+  <%= @partner.link %>
+</p>
+
+<p>
+  <strong>Description:</strong>
+  <%= @partner.description %>
+</p>
+
+<p>
+  <strong>Rowsize:</strong>
+  <%= @partner.rowsize %>
+</p>
+
+<p>
+  <strong>Colsize:</strong>
+  <%= @partner.colsize %>
+</p>
+
+<p>
+  <strong>Event:</strong>
+  <%= @partner.event_id %>
+</p>
+
+<%= link_to 'Edit', edit_partner_path(@partner) %> |
+<%= link_to 'Back', partners_path %>
