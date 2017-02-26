@@ -1,3 +1,14 @@
+# Docker
+
+Criar imagem do rails
+
+$ docker build -t rails-image .
+
+Criar container a partir da imagem criada
+
+$ docker run -td --name rails-app -v /home/rafael/Projects/SEC/:/media -p 3000:3000 rails-image
+
+
 # Deploy
 - Criar uma instância t2.micro
 - Configurar ssh
