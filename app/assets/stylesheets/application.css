@@ -14,6 +14,9 @@
  *= require_self
  *= require font-awesome
  */
+html {
+    height: 100%
+}
 
 body {
   padding: 50px 0 0 0;
@@ -47,4 +50,43 @@ table tr td {
 
 table tr td img {
   width: 100%;
+}
+
+#information {
+  -webkit-transition: background-image 0.2s ease-in-out;
+  transition: background-image 0.2s ease-in-out;
+  padding-top: 30px;
+  padding-bottom: 100px;
+  background-repeat: no-repeat;
+  background-size: 100% auto;
+  background-position: center top;
+  background-attachment: fixed;
+}
+
+#information h1, h2 {
+  margin-left: 30px;
+}
+
+#information h1 {
+  font-weight: bold;
+  color: white;
+}
+
+#information h2 {
+  background-color: rgba(255, 255, 255, 0.7);
+}
+
+#information aside {
+  text-align: center;
+  padding: 20px 5px;
+  margin: 30px 20px;
+  background-color: black;
+}
+
+#information aside .btn-link {
+  font-weight: bold;
+  font-size: 28px;
+  margin: 15px 0px 15px 0px;
+  color: white;
+  cursor: pointer;
 }

@@ -1,0 +1,39 @@
+<div id="information" class="container-fluid">
+  <div class="row">
+    <div class="col-lg-9">
+      <h1><%= @main.title %></h1>
+
+      <h2>
+        <%= @main.description %>
+      </h2>
+    </div>
+
+    <div class="col-lg-3">
+      <aside>
+        <% @information.each do |i| %>
+          <% if i.is_main == false %>
+            <div class="btn-link" data-index="<%= i.id %>">
+              <%= i.title %>
+            </div>
+          <% end %>
+        <% end %>
+      </aside>
+    </div>
+  </div>
+</div>
+
+<script type="text/javascript">
+  var information = <%= @information.to_json.html_safe %>;
+  var selected = information.find(i => i.is_main === true)
+
+  $("#information").css('background-image', `url(${selected.image.url})`);
+
+  $("#information .btn-link").on("click", function() {
+    const id = $(this).data().index;
+    const info = information.find(i => i.id === id);
+
+    $("#information").css('background-image', `url(${info.image.url})`);
+    $("#information h1").text(info.title);
+    $("#information h2").text(info.description);
+  })
+</script>

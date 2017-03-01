@@ -29,4 +29,32 @@
   </a>
 </div>
 
-<h1>Hello World</h1>
+
+<div class="container">
+  <div class="row">
+    <div class="col-lg-12">
+      <h1>Seção dos patrocinadores</h1>
+    </div>
+  </div>
+
+  <hr>
+
+  <div class="row">
+    <div class="col-lg-8">
+      <h1><%= @about.title %></h1>
+      <p><%= @about.description %></p>
+    </div>
+
+    <div class="col-lg-4">
+      <%= image_tag @about.image, class: "img-responsive"%>
+    </div>
+  </div>
+
+  <hr>
+
+  <div class="row">
+    <div class="col-lg-12">
+      <h1>Seção dos patrocinadores</h1>
+    </div>
+  </div>
+</div>

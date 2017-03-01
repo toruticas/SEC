@@ -63,6 +63,7 @@ class EventsController < ApplicationController
 
   def last
     @event = Event.last
+    @about = @event.information.find_by_is_main(true)
   end
 
   private

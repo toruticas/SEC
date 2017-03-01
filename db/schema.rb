@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20170301160336) do
+ActiveRecord::Schema.define(version: 20170301174004) do
 
   create_table "event_images", force: :cascade do |t|
     t.string   "image"
@@ -33,6 +33,17 @@ ActiveRecord::Schema.define(version: 20170301160336) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.text     "gratitude"
+  end
+
+  create_table "information", force: :cascade do |t|
+    t.string   "title"
+    t.string   "image"
+    t.text     "description"
+    t.boolean  "is_main"
+    t.integer  "event_id"
+    t.datetime "created_at",  null: false
+    t.datetime "updated_at",  null: false
+    t.index ["event_id"], name: "index_information_on_event_id"
   end
 
   create_table "partners", force: :cascade do |t|

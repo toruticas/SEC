@@ -65,8 +65,6 @@ class PartnersController < ApplicationController
   def last
     @event = Event.last
     @partners = @event.partners
-    @images = []
-
     @images = @partners.map {|r| { id: r.id, logo: r.logo.url, colsize: r.colsize, rowsize: r.rowsize } }.to_json
   end
 

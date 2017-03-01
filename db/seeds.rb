@@ -110,3 +110,37 @@ Event.last.partners.create([
     colsize: 1,
   }
 ])
+
+Event.last.information.create([
+  {
+    title: "Sobre",
+    remote_image_url: "http://lorempixel.com/1024/768/",
+    description: "Text " * 200,
+    is_main: true
+  }, {
+    title: "Quem somos",
+    remote_image_url: "http://lorempixel.com/1024/768/",
+    description: "Text " * 200,
+    is_main: false
+  }, {
+    title: "A Semana",
+    remote_image_url: "http://lorempixel.com/1024/768/",
+    description: "Text " * 200,
+    is_main: false
+  }, {
+    title: "Sustentabilidade",
+    remote_image_url: "http://lorempixel.com/1024/768/",
+    description: "Text " * 200,
+    is_main: false
+  }, {
+    title: "Ações sociais",
+    remote_image_url: "http://lorempixel.com/1024/768/",
+    description: "Text " * 200,
+    is_main: false
+  }, {
+    title: "Visão e valores",
+    remote_image_url: "http://lorempixel.com/1024/768/",
+    description: "Text " * 200,
+    is_main: false
+  }
+])
