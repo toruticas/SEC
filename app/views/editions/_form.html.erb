@@ -1,10 +1,10 @@
-<%= form_for(event) do |f| %>
-  <% if event.errors.any? %>
+<%= form_for(edition) do |f| %>
+  <% if edition.errors.any? %>
     <div id="error_explanation">
-      <h2><%= pluralize(event.errors.count, "error") %> prohibited this event from being saved:</h2>
+      <h2><%= pluralize(edition.errors.count, "error") %> prohibited this edition from being saved:</h2>
 
       <ul>
-      <% event.errors.full_messages.each do |message| %>
+      <% edition.errors.full_messages.each do |message| %>
         <li><%= message %></li>
       <% end %>
       </ul>

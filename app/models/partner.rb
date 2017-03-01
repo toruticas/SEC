@@ -1,5 +1,5 @@
 class Partner < ApplicationRecord
-  belongs_to :event
+  belongs_to :edition
 
   mount_uploader :logo, ImageUploader
 end

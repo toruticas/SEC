@@ -5,7 +5,7 @@ class CreateInformation < ActiveRecord::Migration[5.0]
       t.string :image
       t.text :description
       t.boolean :is_main
-      t.references :event, foreign_key: true
+      t.references :edition, foreign_key: true
 
       t.timestamps
     end

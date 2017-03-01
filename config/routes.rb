@@ -1,9 +1,9 @@
 Rails.application.routes.draw do
-  root to: "events#last"
+  root to: "editions#last"
   get "partners", to: "partners#last"
   get "about", to: "information#last"
 
-  resources :events do
+  resources :editions do
     resources :partners
     resources :information
   end

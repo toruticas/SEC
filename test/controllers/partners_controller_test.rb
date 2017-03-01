@@ -19,7 +19,7 @@ class PartnersControllerTest < ActionDispatch::IntegrationTest
     assert_difference("Partner.count") do
       post partners_url, params: {
         partner: {
-          colsize: @partner.colsize, description: @partner.description, event_id: @partner.event_id,
+          colsize: @partner.colsize, description: @partner.description, edition_id: @partner.edition_id,
           link: @partner.link, logo: @partner.logo, name: @partner.name, rowsize: @partner.rowsize
         }
       }
@@ -41,8 +41,8 @@ class PartnersControllerTest < ActionDispatch::IntegrationTest
   test "should update partner" do
     patch partner_url(@partner), params: {
       partner: {
-        colsize: @partner.colsize, description: @partner.description, event_id: @partner.event_id, link: @partner.link,
-        logo: @partner.logo, name: @partner.name, rowsize: @partner.rowsize
+        colsize: @partner.colsize, description: @partner.description, edition_id: @partner.edition_id,
+        link: @partner.link, logo: @partner.logo, name: @partner.name, rowsize: @partner.rowsize
       }
     }
     assert_redirected_to partner_url(@partner)

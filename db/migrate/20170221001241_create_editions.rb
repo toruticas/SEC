@@ -1,6 +1,6 @@
-class CreateEvents < ActiveRecord::Migration[5.0]
+class CreateEditions < ActiveRecord::Migration[5.0]
   def change
-    create_table :events do |t|
+    create_table :editions do |t|
       t.string :name
       t.integer :edition
       t.datetime :start_at

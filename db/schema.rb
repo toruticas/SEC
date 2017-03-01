@@ -12,15 +12,15 @@
 
 ActiveRecord::Schema.define(version: 20170301174004) do
 
-  create_table "event_images", force: :cascade do |t|
+  create_table "edition_images", force: :cascade do |t|
     t.string   "image"
-    t.integer  "event_id"
+    t.integer  "edition_id"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-    t.index ["event_id"], name: "index_event_images_on_event_id"
+    t.index ["edition_id"], name: "index_edition_images_on_edition_id"
   end
 
-  create_table "events", force: :cascade do |t|
+  create_table "editions", force: :cascade do |t|
     t.string   "name"
     t.integer  "edition"
     t.datetime "start_at"
@@ -40,10 +40,10 @@ ActiveRecord::Schema.define(version: 20170301174004) do
     t.string   "image"
     t.text     "description"
     t.boolean  "is_main"
-    t.integer  "event_id"
+    t.integer  "edition_id"
     t.datetime "created_at",  null: false
     t.datetime "updated_at",  null: false
-    t.index ["event_id"], name: "index_information_on_event_id"
+    t.index ["edition_id"], name: "index_information_on_edition_id"
   end
 
   create_table "partners", force: :cascade do |t|
@@ -53,7 +53,7 @@ ActiveRecord::Schema.define(version: 20170301174004) do
     t.text     "description"
     t.integer  "rowsize"
     t.integer  "colsize"
-    t.integer  "event_id"
+    t.integer  "edition_id"
     t.datetime "created_at",  null: false
     t.datetime "updated_at",  null: false
   end

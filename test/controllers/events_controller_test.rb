@@ -1,60 +1,60 @@
 require "test_helper"
 
-class EventsControllerTest < ActionDispatch::IntegrationTest
+class EditionsControllerTest < ActionDispatch::IntegrationTest
   setup do
-    @event = events(:one)
+    @edition = editions(:one)
   end
 
   test "should get index" do
-    get events_url
+    get editions_url
     assert_response :success
   end
 
   test "should get new" do
-    get new_event_url
+    get new_edition_url
     assert_response :success
   end
 
-  test "should create event" do
-    assert_difference("Event.count") do
-      post events_url, params: {
-        event: {
-          address: @event.address, edition: @event.edition, eesc_link: @event.eesc_link,
-          end_at: @event.end_at, fb_link: @event.fb_link, in_link: @event.in_link,
-          mail_link: @event.mail_link, name: @event.name, start_at: @event.start_at
+  test "should create edition" do
+    assert_difference("Edition.count") do
+      post editions_url, params: {
+        edition: {
+          address: @edition.address, edition: @edition.edition, eesc_link: @edition.eesc_link,
+          end_at: @edition.end_at, fb_link: @edition.fb_link, in_link: @edition.in_link,
+          mail_link: @edition.mail_link, name: @edition.name, start_at: @edition.start_at
         }
       }
     end
 
-    assert_redirected_to event_url(Event.last)
+    assert_redirected_to edition_url(Edition.last)
   end
 
-  test "should show event" do
-    get event_url(@event)
+  test "should show edition" do
+    get edition_url(@edition)
     assert_response :success
   end
 
   test "should get edit" do
-    get edit_event_url(@event)
+    get edit_edition_url(@edition)
     assert_response :success
   end
 
-  test "should update event" do
-    patch event_url(@event), params: {
-      event: {
-        address: @event.address, edition: @event.edition, eesc_link: @event.eesc_link,
-        end_at: @event.end_at, fb_link: @event.fb_link, in_link: @event.in_link,
-        mail_link: @event.mail_link, name: @event.name, start_at: @event.start_at
+  test "should update edition" do
+    patch edition_url(@edition), params: {
+      edition: {
+        address: @edition.address, edition: @edition.edition, eesc_link: @edition.eesc_link,
+        end_at: @edition.end_at, fb_link: @edition.fb_link, in_link: @edition.in_link,
+        mail_link: @edition.mail_link, name: @edition.name, start_at: @edition.start_at
       }
     }
-    assert_redirected_to event_url(@event)
+    assert_redirected_to edition_url(@edition)
   end
 
-  test "should destroy event" do
-    assert_difference("Event.count", -1) do
-      delete event_url(@event)
+  test "should destroy edition" do
+    assert_difference("Edition.count", -1) do
+      delete edition_url(@edition)
     end
 
-    assert_redirected_to events_url
+    assert_redirected_to editions_url
   end
 end

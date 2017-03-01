@@ -5,11 +5,11 @@ one:
   image: MyString
   description: MyText
   is_main: false
-  event: one
+  edition: one
 
 two:
   title: MyString
   image: MyString
   description: MyText
   is_main: false
-  event: two
+  edition: two

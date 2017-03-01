@@ -2,8 +2,8 @@
 
 one:
   image: MyString
-  event: one
+  edition: one
 
 two:
   image: MyString
-  event: two
+  edition: two

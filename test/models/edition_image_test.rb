@@ -1,6 +1,6 @@
 require "test_helper"
 
-class EventImageTest < ActiveSupport::TestCase
+class EditionImageTest < ActiveSupport::TestCase
   # test "the truth" do
   #   assert true
   # end

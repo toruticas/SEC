@@ -1,11 +1,11 @@
 class InformationController < ApplicationController
-  before_action :set_event, except: [:last]
+  before_action :set_edition, except: [:last]
   before_action :set_information, only: %i(show edit update destroy)
 
   # GET /information
   # GET /information.json
   def index
-    @information = Information.all
+    @information = Edition.find(params[:edition_id]).information
   end
 
   # GET /information/1
@@ -63,15 +63,15 @@ class InformationController < ApplicationController
   end
 
   def last
-    @event = Event.last
-    @information = @event.information
+    @edition = Edition.last
+    @information = @edition.information
     @main = @information.find_by_is_main(true)
   end
 
   private
 
-  def set_event
-    @event = Event.find(params[:event_id])
+  def set_edition
+    @edition = Edition.find(params[:edition_id])
   end
 
   def set_information
@@ -79,6 +79,6 @@ class InformationController < ApplicationController
   end
 
   def information_params
-    params.require(:information).permit(:title, :image, :description, :is_main, :event_id)
+    params.require(:information).permit(:title, :image, :description, :is_main, :edition_id)
   end
 end

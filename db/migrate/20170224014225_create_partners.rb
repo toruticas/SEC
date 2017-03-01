@@ -7,7 +7,7 @@ class CreatePartners < ActiveRecord::Migration[5.0]
       t.text :description
       t.integer :rowsize
       t.integer :colsize
-      t.integer :event_id
+      t.integer :edition_id
 
       t.timestamps
     end

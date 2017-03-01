@@ -1,0 +1,43 @@
+<p id="notice"><%= notice %></p>
+
+<h1>Editions</h1>
+
+<table>
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Edition</th>
+      <th>Start at</th>
+      <th>End at</th>
+      <th>Address</th>
+      <th>Fb link</th>
+      <th>In link</th>
+      <th>Mail link</th>
+      <th>Eesc link</th>
+      <th colspan="3"></th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <% @editions.each do |edition| %>
+      <tr>
+        <td><%= edition.name %></td>
+        <td><%= edition.edition %></td>
+        <td><%= edition.start_at %></td>
+        <td><%= edition.end_at %></td>
+        <td><%= edition.address %></td>
+        <td><%= edition.fb_link %></td>
+        <td><%= edition.in_link %></td>
+        <td><%= edition.mail_link %></td>
+        <td><%= edition.eesc_link %></td>
+        <td><%= link_to 'Show', edition %></td>
+        <td><%= link_to 'Edit', edit_edition_path(edition) %></td>
+        <td><%= link_to 'Destroy', edition, method: :delete, data: { confirm: 'Are you sure?' } %></td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
+
+<br>
+
+<%= link_to 'New Edition', new_edition_path %>

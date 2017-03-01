@@ -6,7 +6,7 @@
 #   movies = Movie.create([{ name: 'Star Wars' }, { name: 'Lord of the Rings' }])
 #   Character.create(name: 'Luke', movie: movies.first)
 
-Event.create({
+Edition.create({
   name: "Lorem Ipsum",
   edition: 2017,
   start_at: DateTime.now,
@@ -24,13 +24,13 @@ Event.create({
   """,
 })
 
-Event.last.event_images.create([
+Edition.last.edition_images.create([
   { remote_image_url: "http://lorempixel.com/800/300/" },
   { remote_image_url: "http://lorempixel.com/800/300/" },
   { remote_image_url: "http://lorempixel.com/800/300/" },
 ])
 
-Event.last.partners.create([
+Edition.last.partners.create([
   {
     name: "A",
     remote_logo_url: "http://lorempixel.com/300/150/",
@@ -111,7 +111,7 @@ Event.last.partners.create([
   }
 ])
 
-Event.last.information.create([
+Edition.last.information.create([
   {
     title: "Sobre",
     remote_image_url: "http://lorempixel.com/1024/768/",

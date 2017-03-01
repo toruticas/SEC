@@ -1,11 +1,11 @@
 class PartnersController < ApplicationController
-  before_action :set_event, except: [:last]
+  before_action :set_edition, except: [:last]
   before_action :set_partner, only: %i(show edit update destroy)
 
   # GET /partners
   # GET /partners.json
   def index
-    @partners = Event.find(params[:event_id]).partners
+    @partners = Edition.find(params[:edition_id]).partners
   end
 
   # GET /partners/1
@@ -63,22 +63,22 @@ class PartnersController < ApplicationController
   end
 
   def last
-    @event = Event.last
-    @partners = @event.partners
+    @edition = Edition.last
+    @partners = @edition.partners
     @images = @partners.map {|r| { id: r.id, logo: r.logo.url, colsize: r.colsize, rowsize: r.rowsize } }.to_json
   end
 
   private
 
-  def set_event
-    @event = Event.find(params[:event_id])
+  def set_edition
+    @edition = Edition.find(params[:edition_id])
   end
 
   def set_partner
-    @partner = @event.partners.find(params[:id])
+    @partner = @edition.partners.find(params[:id])
   end
 
   def partner_params
-    params.require(:partner).permit(:name, :logo, :link, :description, :rowsize, :colsize, :event_id)
+    params.require(:partner).permit(:name, :logo, :link, :description, :rowsize, :colsize, :edition_id)
   end
 end

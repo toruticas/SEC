@@ -19,7 +19,7 @@ class InformationControllerTest < ActionDispatch::IntegrationTest
     assert_difference("Information.count") do
       post information_index_url, params: {
         information: {
-          description: @information.description, event_id: @information.event_id, image: @information.image,
+          description: @information.description, edition_id: @information.edition_id, image: @information.image,
           is_main: @information.is_main, title: @information.title
         }
       }
@@ -41,7 +41,7 @@ class InformationControllerTest < ActionDispatch::IntegrationTest
   test "should update information" do
     patch information_url(@information), params: {
       information: {
-        description: @information.description, event_id: @information.event_id, image: @information.image,
+        description: @information.description, edition_id: @information.edition_id, image: @information.image,
         is_main: @information.is_main, title: @information.title
       }
     }

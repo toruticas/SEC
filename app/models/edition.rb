@@ -1,0 +1,5 @@
+class Edition < ApplicationRecord
+  has_many :edition_images
+  has_many :partners
+  has_many :information
+end

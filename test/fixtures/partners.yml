@@ -7,7 +7,7 @@ one:
   description: MyText
   rowsize: 1
   colsize: 1
-  event_id: 1
+  edition_id: 1
 
 two:
   name: MyString
@@ -16,4 +16,4 @@ two:
   description: MyText
   rowsize: 1
   colsize: 1
-  event_id: 1
+  edition_id: 1

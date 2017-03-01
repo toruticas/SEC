@@ -8,7 +8,7 @@
 
   <!-- Wrapper for slides -->
   <div class="carousel-inner" role="listbox">
-    <% @event.event_images.each_with_index do |record, index| %>
+    <% @edition.edition_images.each_with_index do |record, index| %>
       <div class="item<%= " active" if index == 0 %>">
         <%= image_tag record.image %>
         <div class="carousel-caption">
