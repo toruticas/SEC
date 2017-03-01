@@ -11,17 +11,14 @@
 </div>
 
 <script type="text/javascript">
-  const images = <%= @images.html_safe %>
-  const matrix = []
-
   function checkPosition(matrix, obj, row, col) {
     for (var colsize = 0; colsize < obj.colsize; colsize++) {
       if(matrix[row][col + colsize] !== -1 || (col + colsize) >= 6) {
-        return false
+        return false;
       }
     }
 
-    return true
+    return true;
   }
 
   function allocObject(matrix, obj, row, col) {
@@ -31,13 +28,13 @@
           matrix.push([-1, -1, -1, -1, -1, -1]);
         }
 
-        matrix[row + rowsize][col + colsize] = obj.id
+        matrix[row + rowsize][col + colsize] = obj.id;
       }
     }
   }
 
   function insetObject(matrix, obj) {
-    let row = 0
+    let row = 0;
 
     do {
       if (matrix[row] === undefined) {
@@ -55,48 +52,55 @@
     } while (true);
   }
 
-  for (image of images) {
-    insetObject(matrix, image)
-  }
+  function generateGrid(target, innerHeader, images) {
+    const matrix = [];
 
-  let table = document.createElement("table")
-  let tr = document.createElement("tr")
-  for (var i = 0; i < 6; i++) {
-    let th = document.createElement("th")
-    tr.appendChild(th)
-  }
-  table.appendChild(tr)
-
-  tr = document.createElement("tr")
-  let th = document.createElement("th")
-  th.colSpan = 6
-  th.innerHTML = "<h1>Parceiros da SEC</h1>"
-  tr.appendChild(th)
-  table.appendChild(tr)
-
-  for (var row = 0; row < matrix.length; row++) {
-    tr = document.createElement("tr")
-
-    for (var col = 0; col < matrix[row].length; col++) {
-      let image = images.find(img => img.id === matrix[row][col])
-
-      if (image.isPrinted !== true) {
-        let td = document.createElement("td")
-        let img = document.createElement("img")
-
-        td.rowSpan = image.rowsize
-        td.colSpan = image.colsize
-        image.isPrinted = true
-        img.src = image.logo
-        // img.className="img-responsive"
-
-        td.appendChild(img)
-        tr.appendChild(td)
-      }
+    for (image of images) {
+      insetObject(matrix, image);
     }
 
-    table.appendChild(tr)
+    let table = document.createElement("table");
+    let tr = document.createElement("tr");
+    for (var i = 0; i < 6; i++) {
+      let th = document.createElement("th");
+      tr.appendChild(th);
+    }
+    table.appendChild(tr);
+
+    tr = document.createElement("tr");
+    let th = document.createElement("th");
+    th.colSpan = 6;
+    th.innerHTML = innerHeader;
+    tr.appendChild(th);
+    table.appendChild(tr);
+
+    for (var row = 0; row < matrix.length; row++) {
+      tr = document.createElement("tr");
+
+      for (var col = 0; col < matrix[row].length; col++) {
+        let image = images.find(img => img.id === matrix[row][col]);
+
+        if (image.isPrinted !== true) {
+          let td = document.createElement("td");
+          let img = document.createElement("img");
+
+          td.rowSpan = image.rowsize;
+          td.colSpan = image.colsize;
+          image.isPrinted = true;
+          img.src = image.logo;
+          // img.className="img-responsive"
+
+          td.appendChild(img);
+          tr.appendChild(td);
+        }
+      }
+
+      table.appendChild(tr);
+    }
+
+    $(target).append(table);
   }
 
-  $('#images-grid').append(table);
+  var images = <%= @images.html_safe %>;
+  generateGrid("#images-grid", "<h1>Parceiros da SEC</h1>", images)
 </script>
