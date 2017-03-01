@@ -10,4 +10,6 @@ ADD Gemfile.lock /media/Gemfile.lock
 
 RUN bundle install
 
+RUN gem install rubocop --verbose
+
 ADD . /media
