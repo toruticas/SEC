@@ -1,6 +1,6 @@
 class PartnersController < ApplicationController
   before_action :set_event, except: [:last]
-  before_action :set_partner, only: [:show, :edit, :update, :destroy]
+  before_action :set_partner, only: %i(show edit update destroy)
 
   # GET /partners
   # GET /partners.json
@@ -29,7 +29,7 @@ class PartnersController < ApplicationController
 
     respond_to do |format|
       if @partner.save
-        format.html { redirect_to @partner, notice: 'Partner was successfully created.' }
+        format.html { redirect_to @partner, notice: "Partner was successfully created." }
         format.json { render :show, status: :created, location: @partner }
       else
         format.html { render :new }
@@ -43,7 +43,7 @@ class PartnersController < ApplicationController
   def update
     respond_to do |format|
       if @partner.update(partner_params)
-        format.html { redirect_to @partner, notice: 'Partner was successfully updated.' }
+        format.html { redirect_to @partner, notice: "Partner was successfully updated." }
         format.json { render :show, status: :ok, location: @partner }
       else
         format.html { render :edit }
@@ -57,7 +57,7 @@ class PartnersController < ApplicationController
   def destroy
     @partner.destroy
     respond_to do |format|
-      format.html { redirect_to partners_url, notice: 'Partner was successfully destroyed.' }
+      format.html { redirect_to partners_url, notice: "Partner was successfully destroyed." }
       format.json { head :no_content }
     end
   end
@@ -65,6 +65,9 @@ class PartnersController < ApplicationController
   def last
     @event = Event.last
     @partners = @event.partners
+    @images = []
+
+    @images = @partners.map {|r| { id: r.id, logo: r.logo.url, colsize: r.colsize, rowsize: r.rowsize } }.to_json
   end
 
   private
@@ -78,7 +81,6 @@ class PartnersController < ApplicationController
   end
 
   def partner_params
-    params.require(:partner)
-      .permit(:name, :logo, :link, :description, :rowsize, :colsize, :event_id)
+    params.require(:partner).permit(:name, :logo, :link, :description, :rowsize, :colsize, :event_id)
   end
 end

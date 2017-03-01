@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20170224014225) do
+ActiveRecord::Schema.define(version: 20170301160336) do
 
   create_table "event_images", force: :cascade do |t|
     t.string   "image"
@@ -32,6 +32,7 @@ ActiveRecord::Schema.define(version: 20170224014225) do
     t.string   "eesc_link"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.text     "gratitude"
   end
 
   create_table "partners", force: :cascade do |t|

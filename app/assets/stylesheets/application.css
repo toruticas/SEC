@@ -30,3 +30,21 @@ footer {
 .carousel-inner img {
   width: 100%;
 }
+
+table {
+  width: 100%;
+}
+
+table tr th {
+  width: 16.66%;
+}
+
+table tr td {
+  width: 16.66%;
+  height: 16.66%;
+  padding: 1px;
+}
+
+table tr td img {
+  width: 100%;
+}

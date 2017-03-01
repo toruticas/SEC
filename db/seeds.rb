@@ -16,6 +16,12 @@ Event.create({
   in_link: "www.example.com?in",
   mail_link: "www.example.com?mail",
   eesc_link: "www.example.com?eesc",
+  gratitude: """
+    <h1>Texto de agradecimento aqui!!!</h1>
+    <h1>Texto de agradecimento aqui!!!</h1>
+    <h1>Texto de agradecimento aqui!!!</h1>
+    <h1>Texto de agradecimento aqui!!!</h1>
+  """,
 })
 
 Event.last.event_images.create([
@@ -27,77 +33,77 @@ Event.last.event_images.create([
 Event.last.partners.create([
   {
     name: "A",
-    remote_logo_url: "http://lorempixel.com/400/200/",
+    remote_logo_url: "http://lorempixel.com/300/150/",
     link: "www.example.com#partner1",
     description: "Lorem ipsum",
-    rowsize: 2,
-    colsize: 1,
+    rowsize: 1,
+    colsize: 2,
   }, {
     name: "B",
-    remote_logo_url: "http://lorempixel.com/400/400/",
+    remote_logo_url: "http://lorempixel.com/300/300/",
     link: "www.example.com#partner2",
     description: "Lorem ipsum",
     rowsize: 2,
     colsize: 2,
   }, {
     name: "C",
-    remote_logo_url: "http://lorempixel.com/200/200/",
+    remote_logo_url: "http://lorempixel.com/150/150/",
     link: "www.example.com#partner1",
     description: "Lorem ipsum",
     rowsize: 1,
     colsize: 1,
   }, {
     name: "D",
-    remote_logo_url: "http://lorempixel.com/200/200/",
+    remote_logo_url: "http://lorempixel.com/150/150/",
     link: "www.example.com#partner1",
     description: "Lorem ipsum",
     rowsize: 1,
     colsize: 1,
   }, {
     name: "E",
-    remote_logo_url: "http://lorempixel.com/200/200/",
+    remote_logo_url: "http://lorempixel.com/150/150/",
     link: "www.example.com#partner1",
     description: "Lorem ipsum",
     rowsize: 1,
     colsize: 1,
   }, {
     name: "F",
-    remote_logo_url: "http://lorempixel.com/200/400/",
-    link: "www.example.com#partner1",
-    description: "Lorem ipsum",
-    rowsize: 1,
-    colsize: 2,
-  }, {
-    name: "G",
-    remote_logo_url: "http://lorempixel.com/400/200/",
+    remote_logo_url: "http://lorempixel.com/150/300/",
     link: "www.example.com#partner1",
     description: "Lorem ipsum",
     rowsize: 2,
     colsize: 1,
   }, {
+    name: "G",
+    remote_logo_url: "http://lorempixel.com/300/150/",
+    link: "www.example.com#partner1",
+    description: "Lorem ipsum",
+    rowsize: 1,
+    colsize: 2,
+  }, {
     name: "H",
-    remote_logo_url: "http://lorempixel.com/200/200/",
+    remote_logo_url: "http://lorempixel.com/150/150/",
     link: "www.example.com#partner1",
     description: "Lorem ipsum",
     rowsize: 1,
     colsize: 1,
   }, {
     name: "I",
-    remote_logo_url: "http://lorempixel.com/400/200/",
+    remote_logo_url: "http://lorempixel.com/300/150/",
     link: "www.example.com#partner1",
     description: "Lorem ipsum",
-    rowsize: 2,
-    colsize: 1,
+    rowsize: 1,
+    colsize: 2,
   }, {
     name: "J",
-    remote_logo_url: "http://lorempixel.com/200/200/",
+    remote_logo_url: "http://lorempixel.com/150/150/",
     link: "www.example.com#partner1",
     description: "Lorem ipsum",
     rowsize: 1,
     colsize: 1,
   }, {
     name: "K",
-    remote_logo_url: "http://lorempixel.com/200/200/",
+    remote_logo_url: "http://lorempixel.com/150/150/",
     link: "www.example.com#partner1",
     description: "Lorem ipsum",
     rowsize: 1,

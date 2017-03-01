@@ -1,26 +1,102 @@
-<p id="notice"><%= notice %></p>
+<div class="container">
+  <div class="row">
+    <div class="col-lg-12">
+      <div id="images-grid" align="center"></div>
+    </div>
 
-<h1>Parceiros da SEC</h1>
+    <div class="col-lg-12">
+      <%= @event.gratitude.html_safe %>
+    </div>
+  </div>
+</div>
 
-<table>
-  <% col_count = 0 %>
-  <% @partners.each_with_index do |record, index| %>
-    <% if col_count % 5 == 0 %>
-      <tr>
-    <% end %>
+<script type="text/javascript">
+  const images = <%= @images.html_safe %>
+  const matrix = []
 
-    <td rowspan="<%= record.rowsize %>" colspan="<%= record.colsize %>">
-      <%= image_tag record.logo %>
-    </td>
+  function checkPosition(matrix, obj, row, col) {
+    for (var colsize = 0; colsize < obj.colsize; colsize++) {
+      if(matrix[row][col + colsize] !== -1 || (col + colsize) >= 6) {
+        return false
+      }
+    }
 
-    <% col_count += record.colsize %>
+    return true
+  }
 
-    <% if col_count % 5 == 0 %>
-      </tr>
-    <% end %>
-  <% end %>
-</table>
+  function allocObject(matrix, obj, row, col) {
+    for (var rowsize = 0; rowsize < obj.rowsize; rowsize++) {
+      for (var colsize = 0; colsize < obj.colsize; colsize++) {
+        if (matrix[row + rowsize] === undefined) {
+          matrix.push([-1, -1, -1, -1, -1, -1]);
+        }
 
-<% @partners.each_with_index do |record, index| %>
-  <%#= image_tag record.logo %>
-<% end %>
+        matrix[row + rowsize][col + colsize] = obj.id
+      }
+    }
+  }
+
+  function insetObject(matrix, obj) {
+    let row = 0
+
+    do {
+      if (matrix[row] === undefined) {
+        matrix.push([-1, -1, -1, -1, -1, -1]);
+      }
+
+      for (var col = 0; col < matrix[row].length; col++) {
+        if (checkPosition(matrix, obj, row, col)) {
+          allocObject(matrix, obj, row, col);
+          return
+        }
+      }
+
+      row++;
+    } while (true);
+  }
+
+  for (image of images) {
+    insetObject(matrix, image)
+  }
+
+  let table = document.createElement("table")
+  let tr = document.createElement("tr")
+  for (var i = 0; i < 6; i++) {
+    let th = document.createElement("th")
+    tr.appendChild(th)
+  }
+  table.appendChild(tr)
+
+  tr = document.createElement("tr")
+  let th = document.createElement("th")
+  th.colSpan = 6
+  th.innerHTML = "<h1>Parceiros da SEC</h1>"
+  tr.appendChild(th)
+  table.appendChild(tr)
+
+  for (var row = 0; row < matrix.length; row++) {
+    tr = document.createElement("tr")
+
+    for (var col = 0; col < matrix[row].length; col++) {
+      let image = images.find(img => img.id === matrix[row][col])
+
+      if (image.isPrinted !== true) {
+        let td = document.createElement("td")
+        let img = document.createElement("img")
+
+        td.rowSpan = image.rowsize
+        td.colSpan = image.colsize
+        image.isPrinted = true
+        img.src = image.logo
+        // img.className="img-responsive"
+
+        td.appendChild(img)
+        tr.appendChild(td)
+      }
+    }
+
+    table.appendChild(tr)
+  }
+
+  $('#images-grid').append(table);
+</script>
