@@ -144,3 +144,77 @@ Edition.last.information.create([
     is_main: false
   }
 ])
+
+Edition.last.event_categories.create([
+  { name: "Minicursos e Workshop" },
+  { name: "Palestras" },
+  { name: "Viagens técnicas" },
+])
+
+Edition.last.events.create([
+  {
+    name: "Evento 1",
+    image: "http://lorempixel.com/400/300/",
+    brief: "evento um " * 8,
+    description: "evento um descricao " * 50,
+    start_at: DateTime.new(2017, 5, 11, 8),
+    end_at: DateTime.new(2017, 5, 11, 9),
+    event_category_id: 1,
+  }, {
+    name: "Evento 2",
+    image: "http://lorempixel.com/400/300/",
+    brief: "evento dois " * 8,
+    description: "evento dois descricao " * 50,
+    start_at: DateTime.new(2017, 5, 11, 9),
+    end_at: DateTime.new(2017, 5, 11, 10),
+    event_category_id: 2,
+  }, {
+    name: "Evento 3",
+    image: "http://lorempixel.com/400/300/",
+    brief: "evento tres " * 8,
+    description: "evento tres descricao " * 50,
+    start_at: DateTime.new(2017, 5, 11, 9),
+    end_at: DateTime.new(2017, 5, 11, 10),
+    event_category_id: 2,
+  }, {
+    name: "Evento 4",
+    image: "http://lorempixel.com/400/300/",
+    brief: "evento quatro " * 8,
+    description: "evento quatro descricao " * 50,
+    start_at: DateTime.new(2017, 5, 12, 10),
+    end_at: DateTime.new(2017, 5, 12, 11),
+    event_category_id: 3,
+  }, {
+    name: "Evento 5",
+    image: "http://lorempixel.com/400/300/",
+    brief: "evento cinco " * 8,
+    description: "evento cincp descricao " * 50,
+    start_at: DateTime.new(2017, 5, 12, 8),
+    end_at: DateTime.new(2017, 5, 12, 9),
+    event_category_id: 1,
+  }, {
+    name: "Evento 6",
+    image: "http://lorempixel.com/400/300/",
+    brief: "evento seis " * 8,
+    description: "evento seis descricao " * 50,
+    start_at: DateTime.new(2017, 5, 12, 9),
+    end_at: DateTime.new(2017, 5, 12, 10),
+    event_category_id: 2,
+  }, {
+    name: "Evento 7",
+    image: "http://lorempixel.com/400/300/",
+    brief: "evento sete " * 8,
+    description: "evento sete descricao " * 50,
+    start_at: DateTime.new(2017, 5, 12, 9),
+    end_at: DateTime.new(2017, 5, 12, 10),
+    event_category_id: 2,
+  }, {
+    name: "Evento 8",
+    image: "http://lorempixel.com/400/300/",
+    brief: "evento oitro " * 8,
+    description: "evento oitro descricao " * 50,
+    start_at: DateTime.new(2017, 5, 12, 10),
+    end_at: DateTime.new(2017, 5, 12, 11),
+    event_category_id: 3,
+  },
+])

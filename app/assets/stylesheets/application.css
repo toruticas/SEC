@@ -90,3 +90,12 @@ table tr td img {
   color: white;
   cursor: pointer;
 }
+
+.schedule-table {
+  margin-bottom: 20px;
+}
+
+.schedule-table tr td {
+  text-align: center;
+  border: 1px solid black;
+}
