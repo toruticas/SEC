@@ -1,4 +1,18 @@
 module EventsHelper
+  def event_carousel_for(events, category)
+    processed_images = []
+    processed_captions = []
+
+    events.each do |event|
+      if event.event_category_id == category.id
+        processed_images << event.image
+        processed_captions << event.name
+      end
+    end
+
+    content_tag(:div, carousel_for(processed_images, processed_captions), class: "col-lg-4")
+  end
+
   def get_max_columns hours
     max_columns = 0
     hours.each {|_k, events| max_columns = events.size if max_columns < events.size }
