@@ -23,7 +23,7 @@ module CarouselHelper
     delegate :link_to, :content_tag, :image_tag, :safe_join, to: :view
 
     def indicators
-      items = Array.new(images.count.times).map {|index| indicator_tag(index) }
+      items = images.count.times.map {|index| indicator_tag(index) }
       content_tag(:ol, safe_join(items), class: "carousel-indicators")
     end
 

@@ -52,3 +52,6 @@ Style/SpaceInsideBlockBraces:
   # horizontal space that could be used for a better parameter name.
   # Also {| differentiates better from a hash than { | does.
   SpaceBeforeBlockParameters: false
+
+Performance/TimesMap:
+  Enabled: false
