@@ -4,4 +4,5 @@ class Edition < ApplicationRecord
   has_many :information
   has_many :event_categories
   has_many :events
+  has_many :gallery
 end
