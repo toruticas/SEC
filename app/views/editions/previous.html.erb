@@ -1,4 +1,4 @@
-<div class="container-fluid">
+<div class="container">
   <h1>Edições anteriores</h1>
   <h4>confira aqui um pouco sobre as últimas edições da SEC EESC-USP</h4>
 
@@ -8,3 +8,7 @@
     <% end %>
   </div>
 </div>
+
+<script type="text/javascript">
+  var events = <%= @editions.to_json.html_safe %>
+</script>

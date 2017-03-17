@@ -64,8 +64,12 @@ class PartnersController < ApplicationController
 
   def last
     @edition = Edition.last
-    @partners = @edition.partners
-    @images = @partners.map {|r| { id: r.id, logo: r.logo.url, colsize: r.colsize, rowsize: r.rowsize } }.to_json
+    @partners = @edition.partners.map do |r|
+      {
+        id: r.id, logo: r.logo.url, colsize: r.colsize, rowsize: r.rowsize, name: r.name,
+        link: r.link, description: r.description
+      }
+    end.to_json
   end
 
   private
