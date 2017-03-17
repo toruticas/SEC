@@ -4,6 +4,7 @@ Rails.application.routes.draw do
   get "about", to: "information#last"
   get "schedule", to: "events#last"
   get "partners", to: "partners#last"
+  get "previous", to: "editions#previous"
 
   resources :editions do
     resources :events

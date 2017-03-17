@@ -1,0 +1,10 @@
+<div class="container-fluid">
+  <h1>Edições anteriores</h1>
+  <h4>confira aqui um pouco sobre as últimas edições da SEC EESC-USP</h4>
+
+  <div class="row">
+    <% @editions.each_with_index do |edition, index| %>
+      <%= (index === 0 ? gallery_board_full(edition) : gallery_board(edition, true)) %>
+    <% end %>
+  </div>
+</div>

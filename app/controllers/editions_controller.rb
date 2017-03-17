@@ -66,6 +66,10 @@ class EditionsController < ApplicationController
     @about = @edition.information.find_by_is_main(true)
   end
 
+  def previous
+    @editions = Edition.all.order(edition: :desc)
+  end
+
   private
 
   # Use callbacks to share common setup or constraints between actions.

@@ -6,23 +6,75 @@
 #   movies = Movie.create([{ name: 'Star Wars' }, { name: 'Lord of the Rings' }])
 #   Character.create(name: 'Luke', movie: movies.first)
 
-Edition.create({
-  name: "Lorem Ipsum",
-  edition: 2017,
-  start_at: DateTime.now,
-  end_at: DateTime.now + 100.days,
-  address: "Lorem ipsum duos quo",
-  fb_link: "www.example.com?fb",
-  in_link: "www.example.com?in",
-  mail_link: "www.example.com?mail",
-  eesc_link: "www.example.com?eesc",
-  gratitude: """
-    <h1>Texto de agradecimento aqui!!!</h1>
-    <h1>Texto de agradecimento aqui!!!</h1>
-    <h1>Texto de agradecimento aqui!!!</h1>
-    <h1>Texto de agradecimento aqui!!!</h1>
-  """,
-})
+Edition.create([
+    {
+      name: "Lorem Ipsum",
+      edition: 2015,
+      start_at: DateTime.now - 2.years,
+      end_at: DateTime.now + 100.days - 2.years,
+      address: "Lorem ipsum duos quo",
+      fb_link: "www.example.com?fb",
+      in_link: "www.example.com?in",
+      mail_link: "www.example.com?mail",
+      eesc_link: "www.example.com?eesc",
+      gratitude: """
+        <h1>Texto de agradecimento aqui!!!</h1>
+        <h1>Texto de agradecimento aqui!!!</h1>
+        <h1>Texto de agradecimento aqui!!!</h1>
+        <h1>Texto de agradecimento aqui!!!</h1>
+      """,
+    }, {
+    name: "Lorem Ipsum",
+    edition: 2016,
+    start_at: DateTime.now - 1.years,
+    end_at: DateTime.now + 100.days - 1.years,
+    address: "Lorem ipsum duos quo",
+    fb_link: "www.example.com?fb",
+    in_link: "www.example.com?in",
+    mail_link: "www.example.com?mail",
+    eesc_link: "www.example.com?eesc",
+    gratitude: """
+      <h1>Texto de agradecimento aqui!!!</h1>
+      <h1>Texto de agradecimento aqui!!!</h1>
+      <h1>Texto de agradecimento aqui!!!</h1>
+      <h1>Texto de agradecimento aqui!!!</h1>
+    """,
+  }, {
+    name: "Lorem Ipsum",
+    edition: 2017,
+    start_at: DateTime.now,
+    end_at: DateTime.now + 100.days,
+    address: "Lorem ipsum duos quo",
+    fb_link: "www.example.com?fb",
+    in_link: "www.example.com?in",
+    mail_link: "www.example.com?mail",
+    eesc_link: "www.example.com?eesc",
+    gratitude: """
+      <h1>Texto de agradecimento aqui!!!</h1>
+      <h1>Texto de agradecimento aqui!!!</h1>
+      <h1>Texto de agradecimento aqui!!!</h1>
+      <h1>Texto de agradecimento aqui!!!</h1>
+    """,
+  }
+])
+
+Edition.find_by_edition(2015).gallery.create([
+  { remote_image_url: "http://lorempixel.com/800/300/" },
+  { remote_image_url: "http://lorempixel.com/800/300/" },
+  { remote_image_url: "http://lorempixel.com/800/300/" },
+])
+
+Edition.find_by_edition(2016).gallery.create([
+  { remote_image_url: "http://lorempixel.com/800/300/" },
+  { remote_image_url: "http://lorempixel.com/800/300/" },
+  { remote_image_url: "http://lorempixel.com/800/300/" },
+])
+
+Edition.find_by_edition(2017).gallery.create([
+  { remote_image_url: "http://lorempixel.com/800/300/" },
+  { remote_image_url: "http://lorempixel.com/800/300/" },
+  { remote_image_url: "http://lorempixel.com/800/300/" },
+])
 
 Edition.last.edition_images.create([
   { remote_image_url: "http://lorempixel.com/800/300/" },
