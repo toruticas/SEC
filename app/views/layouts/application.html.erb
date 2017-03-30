@@ -9,7 +9,7 @@
   </head>
 
   <body>
-    <%= nav_bar fixed: :top, brand: "SEC", brand_link: root_path, responsive: true do %>
+    <%= nav_bar fixed: :top, brand: "SEC", brand_link: root_path, inverse: true, responsive: true do %>
       <%= menu_group pull: :right do %>
         <%= menu_item "About", about_path %>
         <%= menu_item "Schedule", schedule_path %>
@@ -21,7 +21,17 @@
     <%= yield %>
 
     <footer class="container-fluid">
-      Footer description
+      <div class="row">
+        <div class="col-sm-6">
+          <%= image_tag "maps.jpg", class: "img img-responsive" %>
+        </div>
+        <div class="col-sm-6" align="center">
+          <i class="fa fa-facebook"></i>
+          <i class="fa fa-linkedin"></i>
+          <i class="fa fa-envelope"></i>
+          <%= image_tag "eesc.png", id: "eesc-logo" %>
+        </div>
+      </div>
     </footer>
   </body>
 </html>

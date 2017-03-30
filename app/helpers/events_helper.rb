@@ -23,9 +23,9 @@ module EventsHelper
     max_columns = get_max_columns(hours)
 
     output = "<table class=\"schedule-table\">"
-    output += "<tr><td colspan=\"#{max_columns + 1}\">#{day}</td></tr>"
+    output += "<tr><th colspan=\"#{max_columns + 1}\">#{day}</th></tr>"
     hours.each do |hour, events|
-      output += "<tr><td>#{hour}</td>"
+      output += "<tr><td class=\"hour\">#{hour}</td>"
       events.each do |event|
         output += "<td colspan=\"#{max_columns / events.size}\">#{event.name}</td>"
       end
