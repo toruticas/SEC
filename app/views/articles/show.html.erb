@@ -1,0 +1,40 @@
+<div class="container">
+  <div class="row">
+    <div class="col-lg-12">
+      <div class="article-item">
+        <h1>
+          <%= @article.title %>
+          <br />
+          <small><%= @article.updated_at.strftime("%d/%m/%Y") %></small>
+        </h1>
+
+        <%= image_tag @article.avatar, class: "img img-responsive" %>
+
+        <%= @article.body.html_safe %>
+      </div>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-lg-12">
+      <h1>
+        Notícias recentes
+      </h1>
+    </div>
+
+    <% @articles.each do |article| %>
+    <div class="col-sm-4">
+      <%= link_to article do %>
+        <div class="article-card">
+          <h3>
+            <%= article.title %> <br/>
+            <small><%= article.updated_at.strftime("%d/%m/%Y") %></small>
+          </h3>
+
+          <%= image_tag article.avatar, class: "img img-responsive" %>
+        </div>
+      <% end %>
+    </div>
+    <% end %>
+  </div>
+</div>

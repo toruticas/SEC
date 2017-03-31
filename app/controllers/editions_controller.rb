@@ -64,6 +64,7 @@ class EditionsController < ApplicationController
   def last
     @edition = Edition.last
     @about = @edition.information.find_by_is_main(true)
+    @articles = Article.all.order(:created_at).limit(3)
   end
 
   def previous

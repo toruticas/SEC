@@ -1,0 +1,41 @@
+// Place all the styles related to the articles controller here.
+// They will automatically be included in application.css.
+// You can use Sass (SCSS) here: http://sass-lang.com/
+
+.article-card {
+  padding: 15px;
+  background-color: #FFFFFF;
+  margin-bottom: 30px;
+  cursor: pointer;
+  transition: all 0.55s ease;
+
+  &:hover {
+    color: black;
+    background-color: #EDEDED;
+    text-decoration: none;
+
+    img {
+      -webkit-filter: grayscale(0%); /* Safari 6.0 - 9.0 */
+      filter: grayscale(0%);
+    }
+  }
+
+  h3 {
+    margin-top: 0px;
+  }
+
+  img {
+    transition: all 0.55s ease;
+    -webkit-filter: grayscale(100%); /* Safari 6.0 - 9.0 */
+    filter: grayscale(100%);
+  }
+}
+
+.article-item {
+  margin-bottom: 50px;
+
+  img {
+    margin: 20px 10%;
+    width: 80%;
+  }
+}
