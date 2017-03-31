@@ -270,3 +270,23 @@ Edition.last.events.create([
     event_category_id: 3,
   },
 ])
+
+Article.create([
+  {
+    title: "Primeira notícia cadastrada",
+    body: "Lorem ipsum duos quoto... Lorem ipsum duos quoto... Lorem ipsum duos quoto... Lorem ipsum duos quoto... Lorem ipsum duos quoto... Lorem ipsum duos quoto... Lorem ipsum duos quoto... Lorem ipsum duos quoto... Lorem ipsum duos quoto... Lorem ipsum duos quoto... Lorem ipsum duos quoto... Lorem ipsum duos quoto... Lorem ipsum duos quoto... Lorem ipsum duos quoto... Lorem ipsum duos quoto... Lorem ipsum duos quoto... Lorem ipsum duos quoto... Lorem ipsum duos quoto... Lorem ipsum duos quoto... Lorem ipsum duos quoto... Lorem ipsum duos quoto... Lorem ipsum duos quoto... Lorem ipsum duos quoto... Lorem ipsum duos quoto... Lorem ipsum duos quoto... Lorem ipsum duos quoto... Lorem ipsum duos quoto... Lorem ipsum duos quoto... Lorem ipsum duos quoto... Lorem ipsum duos quoto... Lorem ipsum duos quoto... Lorem ipsum duos quoto... Lorem ipsum duos quoto... Lorem ipsum duos quoto... Lorem ipsum duos quoto... Lorem ipsum duos quoto... Lorem ipsum duos quoto... Lorem ipsum duos quoto... Lorem ipsum duos quoto... Lorem ipsum duos quoto.",
+    remote_avatar_url: "http://lorempixel.com/400/300/",
+  }, {
+    title: "Segunda notícia cadastrada",
+    body: "Lorem ipsum duos quoto... Lorem ipsum duos quoto... Lorem ipsum duos quoto... Lorem ipsum duos quoto... Lorem ipsum duos quoto... Lorem ipsum duos quoto... Lorem ipsum duos quoto... Lorem ipsum duos quoto... Lorem ipsum duos quoto... Lorem ipsum duos quoto... Lorem ipsum duos quoto... Lorem ipsum duos quoto... Lorem ipsum duos quoto... Lorem ipsum duos quoto... Lorem ipsum duos quoto... Lorem ipsum duos quoto... Lorem ipsum duos quoto... Lorem ipsum duos quoto... Lorem ipsum duos quoto... Lorem ipsum duos quoto... Lorem ipsum duos quoto... Lorem ipsum duos quoto... Lorem ipsum duos quoto... Lorem ipsum duos quoto... Lorem ipsum duos quoto... Lorem ipsum duos quoto... Lorem ipsum duos quoto... Lorem ipsum duos quoto... Lorem ipsum duos quoto... Lorem ipsum duos quoto... Lorem ipsum duos quoto... Lorem ipsum duos quoto... Lorem ipsum duos quoto... Lorem ipsum duos quoto... Lorem ipsum duos quoto... Lorem ipsum duos quoto... Lorem ipsum duos quoto... Lorem ipsum duos quoto... Lorem ipsum duos quoto... Lorem ipsum duos quoto.",
+    remote_avatar_url: "http://lorempixel.com/400/300/",
+  }, {
+    title: "Terceira notícia cadastrada",
+    body: "Lorem ipsum duos quoto... Lorem ipsum duos quoto... Lorem ipsum duos quoto... Lorem ipsum duos quoto... Lorem ipsum duos quoto... Lorem ipsum duos quoto... Lorem ipsum duos quoto... Lorem ipsum duos quoto... Lorem ipsum duos quoto... Lorem ipsum duos quoto... Lorem ipsum duos quoto... Lorem ipsum duos quoto... Lorem ipsum duos quoto... Lorem ipsum duos quoto... Lorem ipsum duos quoto... Lorem ipsum duos quoto... Lorem ipsum duos quoto... Lorem ipsum duos quoto... Lorem ipsum duos quoto... Lorem ipsum duos quoto... Lorem ipsum duos quoto... Lorem ipsum duos quoto... Lorem ipsum duos quoto... Lorem ipsum duos quoto... Lorem ipsum duos quoto... Lorem ipsum duos quoto... Lorem ipsum duos quoto... Lorem ipsum duos quoto... Lorem ipsum duos quoto... Lorem ipsum duos quoto... Lorem ipsum duos quoto... Lorem ipsum duos quoto... Lorem ipsum duos quoto... Lorem ipsum duos quoto... Lorem ipsum duos quoto... Lorem ipsum duos quoto... Lorem ipsum duos quoto... Lorem ipsum duos quoto... Lorem ipsum duos quoto... Lorem ipsum duos quoto.",
+    remote_avatar_url: "http://lorempixel.com/400/300/",
+  }, {
+    title: "Quarta notícia cadastrada",
+    body: "Lorem ipsum duos quoto... Lorem ipsum duos quoto... Lorem ipsum duos quoto... Lorem ipsum duos quoto... Lorem ipsum duos quoto... Lorem ipsum duos quoto... Lorem ipsum duos quoto... Lorem ipsum duos quoto... Lorem ipsum duos quoto... Lorem ipsum duos quoto... Lorem ipsum duos quoto... Lorem ipsum duos quoto... Lorem ipsum duos quoto... Lorem ipsum duos quoto... Lorem ipsum duos quoto... Lorem ipsum duos quoto... Lorem ipsum duos quoto... Lorem ipsum duos quoto... Lorem ipsum duos quoto... Lorem ipsum duos quoto... Lorem ipsum duos quoto... Lorem ipsum duos quoto... Lorem ipsum duos quoto... Lorem ipsum duos quoto... Lorem ipsum duos quoto... Lorem ipsum duos quoto... Lorem ipsum duos quoto... Lorem ipsum duos quoto... Lorem ipsum duos quoto... Lorem ipsum duos quoto... Lorem ipsum duos quoto... Lorem ipsum duos quoto... Lorem ipsum duos quoto... Lorem ipsum duos quoto... Lorem ipsum duos quoto... Lorem ipsum duos quoto... Lorem ipsum duos quoto... Lorem ipsum duos quoto... Lorem ipsum duos quoto... Lorem ipsum duos quoto.",
+    remote_avatar_url: "http://lorempixel.com/400/300/",
+  },
+])
