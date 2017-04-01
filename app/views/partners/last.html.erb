@@ -1,4 +1,4 @@
-<div class="container">
+<div id="partners" class="container">
   <div class="row">
     <div class="col-lg-12">
       <div id="images-grid" align="center"></div>
@@ -11,14 +11,14 @@
 </div>
 
 <!-- Modal -->
-<div class="modal fade" id="sec-modal" tabindex="-1" role="dialog" aria-labelledby="sec-modal-label">
+<div class="modal fade" id="sec-partner-modal" tabindex="-1" role="dialog" aria-labelledby="sec-partner-modal-label">
   <div class="modal-dialog modal-md" role="document">
     <div class="modal-content">
       <div class="modal-header">
         <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
-        <h4 class="modal-title" id="sec-modal-label">Modal title</h4>
+        <h4 class="modal-title" id="sec-partner-modal-label">Modal title</h4>
       </div>
-      <div id="sec-modal-body" class="modal-body"></div>
+      <div id="sec-partner-modal-body" class="modal-body"></div>
       <div class="modal-footer">
         <button type="button" class="btn btn-default" data-dismiss="modal">Fechar</button>
       </div>
@@ -141,8 +141,8 @@
     row.appendChild(left)
     row.appendChild(right)
 
-    $("#sec-modal-body").html(row)
-    $("#sec-modal").modal("show")
-    $("#sec-modal-label").html(partner.name)
+    $("#sec-partner-modal-body").html(row)
+    $("#sec-partner-modal").modal("show")
+    $("#sec-partner-modal-label").html(partner.name)
   })
 </script>
