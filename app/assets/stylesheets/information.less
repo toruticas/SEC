@@ -1,0 +1,49 @@
+// Place all the styles related to the information controller here.
+// They will automatically be included in application.css.
+// You can use Sass (SCSS) here: http://sass-lang.com/
+
+#information {
+  -webkit-transition: background-image 0.2s ease-in-out;
+  background-attachment: fixed;
+  background-position: center top;
+  background-repeat: no-repeat;
+  background-size: 100% auto;
+  padding-bottom: 50px;
+  padding-top: 50px;
+  transition: background-image 0.2s ease-in-out;
+
+  article, aside {
+    border-radius: 4px;
+    min-height: 300px;
+  }
+
+  article {
+    padding: 30px;
+    background-color: rgba(255, 255, 255, 0.75);
+
+    h1 {
+      margin-top: 0px;
+      margin-bottom: 30px;
+    }
+  }
+
+  aside {
+    min-height: 300px;
+    background-color: rgba(0,0,0,.6);
+    padding: 20px;
+
+    .btn-link {
+      transition: all 0.35s ease-in-out;
+      color: #CFCFCF;
+      cursor: pointer;
+      font-size: 20px;
+      font-weight: bold;
+      margin: 25px;
+
+      &:hover {
+        color: white;
+        text-decoration: none;
+      }
+    }
+  }
+}

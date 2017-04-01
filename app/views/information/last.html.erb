@@ -1,23 +1,22 @@
 <div id="information" class="container-fluid">
   <div class="row">
-    <div class="col-lg-9">
-      <h1><%= @main.title %></h1>
-
-      <h2>
-        <%= @main.description %>
-      </h2>
-    </div>
-
     <div class="col-lg-3">
       <aside>
         <% @information.each do |i| %>
-          <% if i.is_main == false %>
-            <div class="btn-link" data-index="<%= i.id %>">
-              <%= i.title %>
-            </div>
-          <% end %>
+        <% if i.is_main == false %>
+        <div class="btn-link" data-index="<%= i.id %>">
+          <%= i.title %>
+        </div>
+        <% end %>
         <% end %>
       </aside>
+    </div>
+
+    <div class="col-lg-9">
+      <article>
+        <h1><%= @main.title %></h1>
+        <div><%= @main.description * 5 %></div>
+      </article>
     </div>
   </div>
 </div>
