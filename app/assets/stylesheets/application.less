@@ -10,9 +10,9 @@
  * files in this directory. Styles in this file should be added after the last require_* statement.
  * It is generally better to create a new file per style scope.
  *
- *= require_tree .
  *= require_self
  *= require font-awesome
+ *= require_tree .
  */
 
 html {
@@ -30,6 +30,7 @@ footer {
   min-height: 200px;
   padding: 80px 35px !important;
   width: 100%;
+  margin: 0;
 
   i.fa {
     font-size: 60px;
@@ -65,29 +66,4 @@ table {
 
 .carousel-inner img {
   width: 100%;
-}
-
-.schedule-table {
-  margin-bottom: 20px;
-
-  tr td, tr th {
-    padding: 10px;
-    font-size: 20px;
-    border-top: 4px solid white;
-    border-right: 8px solid white;
-    border-bottom: 4px solid white;
-    border-left: 8px solid white;
-    text-align: center;
-    background-color: #ABABAB;
-  }
-
-  tr th {
-    background-color: #FDC700;
-  }
-
-  tr td.hour{
-    color: #F6F804;
-    background-color: black;
-    width: 5%;
-  }
 }

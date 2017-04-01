@@ -1,0 +1,68 @@
+// Place all the styles related to the events controller here.
+// They will automatically be included in application.css.
+// You can use Sass (SCSS) here: http://sass-lang.com/
+
+#events {
+  padding-bottom: 50px;
+
+  h1 {
+    margin-bottom: 20px;
+    margin-top: 50px;
+  }
+
+  h3 {
+    background-color: #FDC700;
+    border-top-right-radius: 10px;
+    margin-bottom: 0;
+    padding: 4px;
+  }
+
+  [data-event] {
+    transition: all 0.35s ease;
+
+    &:hover {
+      cursor: pointer;
+    }
+  }
+
+  .event-clickable:hover {
+    background-color: #CCC;
+  }
+
+  .events-carousel {
+    margin-top: 100px;
+  }
+
+  .schedule-table {
+    margin-bottom: 20px;
+
+    tr td, tr th {
+      background-color: #ABABAB;
+      border-bottom: 4px solid white;
+      border-left: 8px solid white;
+      border-right: 8px solid white;
+      border-top: 4px solid white;
+      font-size: 20px;
+      padding: 10px;
+      text-align: center;
+    }
+
+    tr th {
+      background-color: #FDC700;
+    }
+
+    tr td.hour{
+      color: #F6F804;
+      background-color: black;
+      width: 5%;
+    }
+  }
+}
+
+#sec-event-modal {
+  img {
+    height: auto;
+    margin-bottom: 30px;
+    width: 100%;
+  }
+}

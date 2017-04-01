@@ -1,16 +1,21 @@
 module EventsHelper
-  def event_carousel_for(events, category)
-    processed_images = []
-    processed_captions = []
+  def events_carousel(events, category)
+    images = []
+    captions = []
+    ids = []
 
     events.each do |event|
-      if event.event_category_id == category.id
-        processed_images << event.image
-        processed_captions << event.name
-      end
+      next unless event.event_category_id == category.id
+      images << event.image
+      captions << event.name
+      ids << event.id
     end
 
-    content_tag(:div, carousel_for(processed_images, processed_captions), class: "col-lg-4")
+    safe_join([content_tag(:h3, category.name), carousel_for(images, captions, ids)])
+  end
+
+  def events_carousel_for(events, category)
+    content_tag(:div, events_carousel(events, category), class: "col-lg-4")
   end
 
   def get_max_columns hours
@@ -27,7 +32,8 @@ module EventsHelper
     hours.each do |hour, events|
       output += "<tr><td class=\"hour\">#{hour}</td>"
       events.each do |event|
-        output += "<td colspan=\"#{max_columns / events.size}\">#{event.name}</td>"
+        output += "<td class=\"event-clickable\" colspan=\"#{max_columns / events.size}\"" \
+          "data-event=\"#{event.id}\">#{event.name}</td>"
       end
       output += "</tr>"
     end

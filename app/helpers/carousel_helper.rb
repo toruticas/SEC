@@ -1,11 +1,12 @@
 module CarouselHelper
-  def carousel_for(images, captions = [])
-    Carousel.new(self, images, captions).html
+  def carousel_for(images, captions = [], ids = [])
+    Carousel.new(self, images, captions, ids).html
   end
 
   class Carousel
-    def initialize(view, images, captions)
+    def initialize(view, images, captions, ids)
       @view = view
+      @ids = ids
       @images = images
       @captions = captions
       @captions_is_enabled = @images.length == @captions.length
@@ -19,7 +20,7 @@ module CarouselHelper
 
     private
 
-    attr_accessor :view, :images, :captions, :captions_is_enabled, :uid
+    attr_accessor :view, :images, :captions, :ids, :captions_is_enabled, :uid
     delegate :link_to, :content_tag, :image_tag, :safe_join, to: :view
 
     def indicators
@@ -50,8 +51,9 @@ module CarouselHelper
       }
 
       if captions_is_enabled
+
         caption = content_tag(:div, captions[index], class: "carousel-caption")
-        content_tag(:div, safe_join([image_tag(image), caption]), options)
+        content_tag(:div, safe_join([image_tag(image, image_options(index)), caption]), options)
       else
         content_tag(:div, image_tag(image), options)
       end
@@ -69,6 +71,12 @@ module CarouselHelper
 
       icon = content_tag(:i, "", class: "glyphicon glyphicon-chevron-#{direction}")
       link_to(icon, "##{uid}", options)
+    end
+
+    def image_options(index)
+      image_opts = {}
+      image_opts["data-event"] = ids[index] if ids.length > index
+      image_opts
     end
   end
 end
