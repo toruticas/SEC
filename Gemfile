@@ -19,12 +19,12 @@ gem "coffee-rails", "~> 4.2"
 gem "uglifier", ">= 1.3.0"
 gem "jquery-rails"
 
-
 # Design libraries
 gem "sass-rails", "~> 5.0"
 gem "font-awesome-rails"
 gem "less-rails"
 gem "twitter-bootstrap-rails"
+gem 'photoswipe-rails', '~> 4.1', '>= 4.1.1'
 
 # Others libraries
 gem "carrierwave", "~> 1.0" # File upload

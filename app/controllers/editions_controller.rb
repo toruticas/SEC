@@ -68,7 +68,13 @@ class EditionsController < ApplicationController
   end
 
   def previous
-    @editions = Edition.all.order(edition: :desc)
+    e = Edition.last
+    @last_edition = { edition: e.edition, gallery: e.gallery.map {|item| item.image.url } }
+    @editions = {}
+
+    Edition.all.order(edition: :desc).each do |edition|
+      @editions[edition.edition] = edition.gallery.map {|item| item.image.url }
+    end
   end
 
   private

@@ -11,10 +11,15 @@
   <body>
     <%= nav_bar fixed: :top, brand: "SEC", brand_link: root_path, inverse: true, responsive: true do %>
       <%= menu_group pull: :right do %>
-        <%= menu_item "About", about_path %>
-        <%= menu_item "Schedule", schedule_path %>
-        <%= menu_item "Partners", partners_path %>
-        <%= menu_item "Old Editions", previous_path %>
+        <%= menu_item "#external-link" do %>
+          <button type="button" name="button" class="btn btn-xs btn-warning">
+            Inscrição
+          </button>
+        <% end %>
+        <%= menu_item "Sobre", about_path %>
+        <%= menu_item "Programação", schedule_path %>
+        <%= menu_item "Parceiros", partners_path %>
+        <%= menu_item "Edições Anteriores", previous_path %>
       <% end %>
     <% end %>
 
