@@ -9,10 +9,10 @@
   </head>
 
   <body>
-    <%= nav_bar fixed: :top, brand: "SEC", brand_link: root_path, inverse: true, responsive: true do %>
+    <%= nav_bar fixed: :top, brand: image_tag("logo_sec"), brand_link: root_path, inverse: true, responsive: true do %>
       <%= menu_group pull: :right do %>
         <%= menu_item "#external-link" do %>
-          <button type="button" name="button" class="btn btn-xs btn-warning">
+          <button type="button" name="button" class="btn btn-sm btn-warning">
             Inscrição
           </button>
         <% end %>
