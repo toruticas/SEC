@@ -1,4 +1,5 @@
 class EditionsController < ApplicationController
+  before_action :authenticate_admin!, except: %i(last previous)
   before_action :set_edition, only: %i(show edit update destroy)
 
   # GET /editions

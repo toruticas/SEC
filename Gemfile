@@ -29,6 +29,7 @@ gem 'photoswipe-rails', '~> 4.1', '>= 4.1.1'
 # Others libraries
 gem "carrierwave", "~> 1.0" # File upload
 gem "figaro"                # Manage secrets configs
+gem 'devise'
 
 # Use Redis adapter to run Action Cable in production
 # gem "redis", "~> 3.0"

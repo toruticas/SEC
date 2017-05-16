@@ -1,4 +1,5 @@
 class InformationController < ApplicationController
+  before_action :authenticate_admin!, except: %i(last)
   before_action :set_edition, except: [:last]
   before_action :set_information, only: %i(show edit update destroy)
 
