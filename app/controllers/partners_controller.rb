@@ -3,6 +3,8 @@ class PartnersController < ApplicationController
   before_action :set_edition
   before_action :set_partner, only: %i(show edit update destroy)
 
+  layout "admin"
+
   # GET /partners
   # GET /partners.json
   def index

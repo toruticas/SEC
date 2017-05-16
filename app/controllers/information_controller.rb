@@ -3,6 +3,8 @@ class InformationController < ApplicationController
   before_action :set_edition
   before_action :set_information, only: %i(show edit update destroy)
 
+  layout "admin"
+
   # GET /information
   # GET /information.json
   def index

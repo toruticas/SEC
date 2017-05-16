@@ -1,4 +1,6 @@
 class GeneralController < ApplicationController
+  layout "admin", only: :dashboard
+
   def partners
     @edition = Edition.last
     @partners = @edition.partners.map do |r|
@@ -35,5 +37,8 @@ class GeneralController < ApplicationController
     Edition.all.order(edition: :desc).each do |edition|
       @editions[edition.edition] = edition.gallery.map {|item| item.image.url }
     end
+  end
+
+  def dashboard
   end
 end

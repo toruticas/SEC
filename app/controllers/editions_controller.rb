@@ -2,6 +2,8 @@ class EditionsController < ApplicationController
   before_action :authenticate_admin!
   before_action :set_edition, only: %i(show edit update destroy)
 
+  layout "admin"
+
   # GET /editions
   # GET /editions.json
   def index
