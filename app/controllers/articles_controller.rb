@@ -2,7 +2,7 @@ class ArticlesController < ApplicationController
   before_action :authenticate_admin!, except: %i(index show)
   before_action :set_article, only: %i(show edit update destroy)
 
-  layout "admin"#, except: %i(index show)
+  layout "admin", except: %i(index show)
 
   # GET /articles
   # GET /articles.json

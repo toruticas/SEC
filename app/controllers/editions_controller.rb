@@ -1,5 +1,5 @@
 class EditionsController < ApplicationController
-  before_action :authenticate_admin!, except: %i(last previous)
+  before_action :authenticate_admin!
   before_action :set_edition, only: %i(show edit update destroy)
 
   # GET /editions
@@ -59,22 +59,6 @@ class EditionsController < ApplicationController
     respond_to do |format|
       format.html { redirect_to editions_url, notice: "Edition was successfully destroyed." }
       format.json { head :no_content }
-    end
-  end
-
-  def last
-    @edition = Edition.last
-    @about = @edition.information.find_by_is_main(true)
-    @articles = Article.all.order(:created_at).limit(3)
-  end
-
-  def previous
-    e = Edition.last
-    @last_edition = { edition: e.edition, gallery: e.gallery.map {|item| item.image.url } }
-    @editions = {}
-
-    Edition.all.order(edition: :desc).each do |edition|
-      @editions[edition.edition] = edition.gallery.map {|item| item.image.url }
     end
   end
 

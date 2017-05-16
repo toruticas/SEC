@@ -1,6 +1,6 @@
 class InformationController < ApplicationController
-  before_action :authenticate_admin!, except: %i(last)
-  before_action :set_edition, except: [:last]
+  before_action :authenticate_admin!
+  before_action :set_edition
   before_action :set_information, only: %i(show edit update destroy)
 
   # GET /information
@@ -61,12 +61,6 @@ class InformationController < ApplicationController
       format.html { redirect_to information_index_url, notice: "Information was successfully destroyed." }
       format.json { head :no_content }
     end
-  end
-
-  def last
-    @edition = Edition.last
-    @information = @edition.information
-    @main = @information.find_by_is_main(true)
   end
 
   private

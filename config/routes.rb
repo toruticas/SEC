@@ -1,11 +1,11 @@
 Rails.application.routes.draw do
   devise_for :admins
-  root to: "editions#last"
+  root to: "general#current_edition"
 
-  get "about", to: "information#last"
-  get "partners", to: "partners#last"
-  get "previous", to: "editions#previous"
-  get "schedule", to: "events#last"
+  get "about", to: "general#information"
+  get "partners", to: "general#partners"
+  get "previous", to: "general#previous_editions"
+  get "schedule", to: "general#events"
 
   resources :articles
   resources :editions do

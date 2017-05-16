@@ -1,6 +1,6 @@
 class PartnersController < ApplicationController
-  before_action :authenticate_admin!, except: %i(last)
-  before_action :set_edition, except: [:last]
+  before_action :authenticate_admin!
+  before_action :set_edition
   before_action :set_partner, only: %i(show edit update destroy)
 
   # GET /partners
@@ -61,16 +61,6 @@ class PartnersController < ApplicationController
       format.html { redirect_to partners_url, notice: "Partner was successfully destroyed." }
       format.json { head :no_content }
     end
-  end
-
-  def last
-    @edition = Edition.last
-    @partners = @edition.partners.map do |r|
-      {
-        id: r.id, logo: r.logo.url, colsize: r.colsize, rowsize: r.rowsize, name: r.name,
-        link: r.link, description: r.description
-      }
-    end.to_json
   end
 
   private

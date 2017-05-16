@@ -1,6 +1,6 @@
 class EventsController < ApplicationController
-  before_action :authenticate_admin!, except: %i(last)
-  before_action :set_edition, except: [:last]
+  before_action :authenticate_admin!
+  before_action :set_edition
   before_action :set_event, only: %i(show edit update destroy)
 
   # GET /events
@@ -61,12 +61,6 @@ class EventsController < ApplicationController
       format.html { redirect_to events_url, notice: "Event was successfully destroyed." }
       format.json { head :no_content }
     end
-  end
-
-  def last
-    @edition = Edition.last
-    @events = @edition.events.order(:start_at)
-    @categories = @edition.event_categories
   end
 
   private
