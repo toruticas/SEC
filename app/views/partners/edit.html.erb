@@ -2,5 +2,5 @@
 
 <%= render 'form', partner: @partner %>
 
-<%= link_to 'Show', @partner %> |
-<%= link_to 'Back', partners_path %>
+<%= link_to 'Show', edition_partner_path(@edition, @partner) %> |
+<%= link_to 'Back', edition_partners_path(@edition) %>

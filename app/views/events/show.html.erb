@@ -40,5 +40,5 @@
   <%= @event.event_category %>
 </p>
 
-<%= link_to 'Edit', edit_event_path(@event) %> |
-<%= link_to 'Back', events_path %>
+<%= link_to 'Edit', edit_edition_event_path(@edition, @event) %> |
+<%= link_to 'Back', edition_events_path(@edition) %>

@@ -2,5 +2,5 @@
 
 <%= render 'form', information: @information %>
 
-<%= link_to 'Show', @information %> |
-<%= link_to 'Back', information_index_path %>
+<%= link_to 'Show', edition_information_path(@edition, @information) %> |
+<%= link_to 'Back', edition_information_index_path(@edition) %>

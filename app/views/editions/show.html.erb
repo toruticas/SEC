@@ -1,49 +1,70 @@
-<p id="notice"><%= notice %></p>
+<section class="container">
+  <div class="row">
+    <div class="col-lg-3">
+      <p>
+        <%= link_to 'Editar Esta Edição', edit_edition_path(@edition) %>
+      </p>
 
-<p>
-  <strong>Name:</strong>
-  <%= @edition.name %>
-</p>
+      <p>
+        <%= link_to 'Informações da Edição', edition_information_index_path(@edition) %>
+      </p>
 
-<p>
-  <strong>Edition:</strong>
-  <%= @edition.edition %>
-</p>
+      <p>
+        <%= link_to 'Programação da Edição', edition_events_path(@edition) %>
+      </p>
 
-<p>
-  <strong>Start at:</strong>
-  <%= @edition.start_at %>
-</p>
+      <p>
+        <%= link_to 'Parceiros da Edição', edition_partners_path(@edition) %>
+      </p>
+    </div>
 
-<p>
-  <strong>End at:</strong>
-  <%= @edition.end_at %>
-</p>
+    <div class="col-lg-9">
+      <p id="notice"><%= notice %></p>
 
-<p>
-  <strong>Address:</strong>
-  <%= @edition.address %>
-</p>
+      <p>
+        <strong>Name:</strong>
+        <%= @edition.name %>
+      </p>
 
-<p>
-  <strong>Fb link:</strong>
-  <%= @edition.fb_link %>
-</p>
+      <p>
+        <strong>Edition:</strong>
+        <%= @edition.edition %>
+      </p>
 
-<p>
-  <strong>In link:</strong>
-  <%= @edition.in_link %>
-</p>
+      <p>
+        <strong>Start at:</strong>
+        <%= @edition.start_at %>
+      </p>
 
-<p>
-  <strong>Mail link:</strong>
-  <%= @edition.mail_link %>
-</p>
+      <p>
+        <strong>End at:</strong>
+        <%= @edition.end_at %>
+      </p>
 
-<p>
-  <strong>Eesc link:</strong>
-  <%= @edition.eesc_link %>
-</p>
+      <p>
+        <strong>Address:</strong>
+        <%= @edition.address %>
+      </p>
 
-<%= link_to 'Edit', edit_edition_path(@edition) %> |
-<%= link_to 'Back', editions_path %>
+      <p>
+        <strong>Fb link:</strong>
+        <%= @edition.fb_link %>
+      </p>
+
+      <p>
+        <strong>In link:</strong>
+        <%= @edition.in_link %>
+      </p>
+
+      <p>
+        <strong>Mail link:</strong>
+        <%= @edition.mail_link %>
+      </p>
+
+      <p>
+        <strong>Eesc link:</strong>
+        <%= @edition.eesc_link %>
+      </p>
+    </div>
+  </div>
+</section>

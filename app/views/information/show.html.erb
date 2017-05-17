@@ -25,5 +25,5 @@
   <%= @information.edition %>
 </p>
 
-<%= link_to 'Edit', edit_information_path(@information) %> |
-<%= link_to 'Back', information_index_path %>
+<%= link_to 'Edit', edit_edition_information_path(@edition, @information) %> |
+<%= link_to 'Back', edition_information_index_path(@edition) %>
