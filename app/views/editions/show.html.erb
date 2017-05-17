@@ -33,12 +33,12 @@
 
       <p>
         <strong>Start at:</strong>
-        <%= @edition.start_at %>
+        <%= @edition.start_at.strftime("%d/%m/%Y %H:%M") %>
       </p>
 
       <p>
         <strong>End at:</strong>
-        <%= @edition.end_at %>
+        <%= @edition.end_at.strftime("%d/%m/%Y %H:%M") %>
       </p>
 
       <p>

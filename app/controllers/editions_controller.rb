@@ -7,7 +7,9 @@ class EditionsController < ApplicationController
   # GET /editions
   # GET /editions.json
   def index
-    @editions = Edition.all
+    @order = params.has_key?(:order) && ["name", "edition", "start_at", "end_at"].include?(params[:order]) ? params[:order] : "id"
+    @direction = params.has_key?(:direction) ? params[:direction] : "DESC"
+    @editions = Edition.all.order("#{@order} #{@direction}")
   end
 
   # GET /editions/1
