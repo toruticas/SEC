@@ -1,16 +1,16 @@
 module ArticlesHelper
-  def article_tag(article)
+  def article_tag(article, headersize = :h3)
     elements =
-      [article_header(article), image_tag(article.avatar, class: "img img-responsive")]
+      [article_header(article, headersize), image_tag(article.avatar, class: "img img-responsive")]
 
     content_tag(:div, safe_join(elements), class: "article-card")
   end
 
-  def article_header(article)
+  def article_header(article, size = :h3)
     elements =
       [article.title, tag(:br), content_tag(:small, article.updated_at.strftime("%d/%m/%Y"))]
 
-    content_tag(:h3, safe_join(elements))
+    content_tag(size, safe_join(elements))
   end
 
   def articles_list_tag(articles)
@@ -20,6 +20,18 @@ module ArticlesHelper
       articles_list << content_tag(:div,
                                    link_to(article) { article_tag(article) },
                                    class: "col-sm-4")
+    end
+
+    content_tag(:div, safe_join(articles_list), class: "row")
+  end
+
+  def articles_grid_tag(articles)
+    articles_list = []
+
+    articles.each do |article|
+      articles_list << content_tag(:div,
+                                   link_to(article) { article_tag(article, :h6) },
+                                   class: "col-sm-2")
     end
 
     content_tag(:div, safe_join(articles_list), class: "row")

@@ -1,6 +1,10 @@
 class GeneralController < ApplicationController
   layout "admin", only: :dashboard
 
+  def blog
+    @articles = Article.all.order(:created_at)
+  end
+
   def partners
     @edition = Edition.last
     @partners = @edition.partners.map do |r|

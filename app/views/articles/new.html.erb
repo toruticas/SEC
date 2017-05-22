@@ -1,5 +1,20 @@
-<h1>New Article</h1>
+<section class="container">
+  <div class="row">
+    <div class="col-lg-10 col-lg-offset-1">
+      <h1>New Article</h1>
 
-<%= render 'form', article: @article %>
+      <div class="form-group">
+        <label>Título</label>
+        <input name="title" class="form-control"/>
+      </div>
 
-<%= link_to 'Back', articles_path %>
+      <div class="form-group">
+        <label>Avatar</label>
+        <input type="file" name="avatar"/>
+      </div>
+
+      <div class="froala-editor">
+      </div>
+    </div>
+  </div>
+</section>
