@@ -1,5 +1,6 @@
 class GeneralController < ApplicationController
   layout "admin", only: :dashboard
+  after_action :track_action, except: :dashboard
 
   def blog
     @articles = Article.all.order(:created_at)
@@ -44,5 +45,38 @@ class GeneralController < ApplicationController
   end
 
   def dashboard
+    @current_edition = Edition.last
+    @visitors = {
+      intro: Ahoy::Event.where(name: "Viewed /current_edition").size,
+      about: Ahoy::Event.where(name: "Viewed /information").size,
+      blog: Ahoy::Event.where(name: "Viewed /blog").size,
+      information: Ahoy::Event.where(name: "Viewed /information").size,
+      partners: Ahoy::Event.where(name: "Viewed /partners").size,
+      previous: Ahoy::Event.where(name: "Viewed /previous_editions").size,
+      schedule: Ahoy::Event.where(name: "Viewed /events").size,
+    }
+    @line_chart = Ahoy::Event.where("name LIKE ?", "%Viewed general%").group_by_minute(:time).count
+
+    @plataform = {}
+    @plataform[:mobile] = Ahoy::Event.where(name: "PLATFORM=$MOBILE").size
+    @plataform[:desktop] = Ahoy::Event.where(name: "PLATFORM=$DESKTOP").size
+    @plataform[:total] = @plataform[:mobile] + @plataform[:desktop]
+    @plataform[:mobile] = @plataform[:mobile] / @plataform[:total] * 100
+    @plataform[:desktop] = @plataform[:desktop] / @plataform[:total] * 100
+  end
+
+  protected
+
+  def track_action
+    ahoy.track "Viewed /#{action_name}"
+    ahoy.track "PLATFORM=#{mobile_device? ? "$MOBILE" : "$DESKTOP"}"
+  end
+
+  def mobile_device?
+    if session[:mobile_param]
+      session[:mobile_param] == "1"
+    else
+      request.user_agent =~ /Mobile|webOS/
+    end
   end
 end

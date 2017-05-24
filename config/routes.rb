@@ -3,11 +3,12 @@ Rails.application.routes.draw do
   root to: "general#current_edition"
 
   get "about", to: "general#information"
-  get "admin", to: "general#dashboard"
   get "blog", to: "general#blog"
   get "partners", to: "general#partners"
   get "previous", to: "general#previous_editions"
   get "schedule", to: "general#events"
+
+  get "admin", to: "general#dashboard"
 
   resources :articles
 

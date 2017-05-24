@@ -32,6 +32,12 @@ gem "figaro"                # Manage secrets configs
 gem 'devise'
 gem "wysiwyg-rails"
 
+# Tracking
+gem 'ahoy_matey'
+gem 'groupdate'
+gem "chartkick"
+
+
 # Use Redis adapter to run Action Cable in production
 # gem "redis", "~> 3.0"
 # Use ActiveModel has_secure_password

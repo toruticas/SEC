@@ -1,7 +1,129 @@
 <div class="container">
   <div class="row">
-    <div class="col-lg-12">
-      <h1>HELLO WORLD</h1>
+    <div class="col-lg-4">
+      <div class="admin-card row-3">
+        <h4 style="margin-right:0px;margin-bottom:30px;">
+          <i class="fa fa-users" style="margin-right:5px;"></i>
+          Visitantes
+          <small style="margin-left:5px;margin-top:-3px;">
+            <button class="btn btn-primary btn-xs">
+              Dia
+            </button>
+            <button class="btn btn-default btn-xs">
+              Semana
+            </button>
+            <button class="btn btn-default btn-xs">
+              Tudo
+            </button>
+          </small>
+        </h4>
+        <table class="table">
+          <tr>
+            <td>Página inicial</td>
+            <td><%= @visitors[:intro] %></td>
+          </tr>
+          <tr>
+            <td>Sobre</td>
+            <td><%= @visitors[:about] %></td>
+          </tr>
+          <tr>
+            <td>Programação</td>
+            <td><%= @visitors[:schedule] %></td>
+          </tr>
+          <tr>
+            <td>Parceiros</td>
+            <td><%= @visitors[:partners] %></td>
+          </tr>
+          <tr>
+            <td>Edições Anteriores</td>
+            <td><%= @visitors[:previous] %></td>
+          </tr>
+          <tr>
+            <td>Blog</td>
+            <td><%= @visitors[:blog] %></td>
+          </tr>
+        </table>
+      </div>
+
+      <div class="admin-card row-1">
+        <div class="row">
+          <div class="col-lg-3" align="center">
+            <h3 style="margin-top:10px;">
+              <i class="fa fa-mobile-phone"></i>
+            </h3>
+            <h5>
+              <%= @plataform[:mobile] %>% <br>
+              <small>Mobile</small>
+            </h5>
+          </div>
+
+          <div class="col-lg-6" align="center">
+            <div class="progress" style="margin-top:30px">
+              <div class="progress-bar progress-bar-success" style="width: <%= @plataform[:mobile] %>%">
+              </div>
+              <div class="progress-bar progress-bar-warning progress-bar-striped" style="width: <%= @plataform[:desktop] %>%">
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-3" align="center">
+            <h3 style="margin-top:10px;">
+              <i class="fa fa-desktop"></i>
+            </h3>
+            <h5>
+              <%= @plataform[:desktop] %>% <br>
+              <small>Desktop</small>
+            </h5>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-8">
+      <div class="row">
+        <div class="col-lg-6">
+          <div class="admin-card row-1" align="center">
+            <%= link_to new_article_path do %>
+            <h1 style="margin-left:10px;">
+              <i class="fa fa-newspaper-o"></i>
+              Adicionar Artigo
+            </h1>
+            <% end %>
+          </div>
+        </div>
+
+        <div class="col-lg-6">
+          <div class="admin-card row-1" align="center">
+            <%= link_to edition_path(@current_edition) do %>
+            <h1 style="margin-left:10px;">
+              <i class="fa fa-bullseye"></i>
+              Edição Atual
+            </h1>
+            <% end %>
+          </div>
+        </div>
+
+        <div class="col-lg-12">
+          <div class="admin-card row-3">
+            <h4 style="margin-top:0px;">
+              <i class="fa fa-bookmark-o"></i>
+              Total de Visítas
+              <small style="margin-left:10px;margin-top:-3px;">
+                <button class="btn btn-primary btn-xs">
+                  Últimas 24h
+                </button>
+                <button class="btn btn-default btn-xs">
+                  Última Semana
+                </button>
+                <button class="btn btn-default btn-xs">
+                  Todas as Visitas
+                </button>
+              </small>
+            </h4>
+            <%= line_chart @line_chart %>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 </div>
