@@ -11,22 +11,37 @@
     </div>
   <% end %>
 
-  <div class="field">
-    <%= f.label :title %>
-    <%= f.text_field :title %>
+  <div class="form-group">
+    <%#= f.label :title %>
+    <label>Título</label>
+    <%= f.text_field :title, class: "form-control" %>
   </div>
 
-  <div class="field">
-    <%= f.label :body %>
-    <%= f.text_area :body %>
-  </div>
-
-  <div class="field">
+  <div class="form-group">
     <%= f.label :avatar %>
-    <%= f.text_field :avatar %>
+    <%= f.file_field :avatar %>
+  </div>
+
+  <div class="form-group" style="margin-top:50px;">
+    <%#= f.label :body %>
+    <label>Corpo do Artigo</label>
+    <div class="froala-editor"></div>
+    <%= f.hidden_field :body %>
   </div>
 
   <div class="actions">
-    <%= f.submit %>
+    <%= f.submit "Publicar Artigo", class: "btn btn-primary pull-right" %>
   </div>
 <% end %>
+
+<script type="text/javascript">
+  $('#new_article').submit(function(evt) {
+    var value = $(".fr-view").first().html();
+    if (value.length < 50) {
+      evt.preventDefault();
+      return false;
+    } else {
+      $("#article_body").val(value);
+    }
+  });
+</script>
