@@ -29,19 +29,29 @@
     <%= f.hidden_field :body %>
   </div>
 
-  <div class="actions">
+  <div class="actions" style="margin-bottom:50px;">
     <%= f.submit "Publicar Artigo", class: "btn btn-primary pull-right" %>
+    <%= link_to 'Ver Artigo', @article, class: "btn btn-md btn-link pull-right" %>
   </div>
 <% end %>
 
 <script type="text/javascript">
-  $('#new_article').submit(function(evt) {
-    var value = $(".fr-view").first().html();
-    if (value.length < 50) {
-      evt.preventDefault();
-      return false;
-    } else {
-      $("#article_body").val(value);
+  try {
+    var element = $(".edit_article")
+    if (!element) {
+      element = $(".new_article")
     }
-  });
+
+    element.submit(function(evt) {
+      var value = $('.froala-editor').froalaEditor('html.get', true);
+      if (value.length < 50) {
+        evt.preventDefault();
+        return false;
+      } else {
+        $("#article_body").val(value);
+      }
+    });
+  } catch (e) {
+    console.warn("Error while submit form");
+  }
 </script>

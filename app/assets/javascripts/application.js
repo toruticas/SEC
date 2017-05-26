@@ -90,4 +90,8 @@ document.addEventListener("turbolinks:load", function() {
   $('.froala-editor').froalaEditor({
     heightMin: 200,
   });
+
+  try {
+    $('.froala-editor').froalaEditor('html.set', $("#article_body")[0].value);
+  } catch (error) {}
 })

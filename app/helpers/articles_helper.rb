@@ -30,7 +30,7 @@ module ArticlesHelper
 
     articles.each do |article|
       articles_list << content_tag(:div,
-                                   link_to(article) { article_tag(article, :h6) },
+                                   link_to(edit_article_path(article)) { article_tag(article, :h6) },
                                    class: "col-sm-2")
     end
 

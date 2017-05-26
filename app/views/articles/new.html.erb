@@ -1,23 +1,25 @@
 <section class="container">
   <div class="row">
     <div class="col-lg-10 col-lg-offset-1">
-      <h1>Novo Artigo</h1>
+      <div class="admin-card">
+        <h1>Novo Artigo</h1>
 
-      <%= render 'form', article: @article %>
-      <!-- <div class="form-group">
-        <label>Título</label>
-        <input name="title" class="form-control"/>
+        <%= render 'form', article: @article %>
+        <!-- <div class="form-group">
+          <label>Título</label>
+          <input name="title" class="form-control"/>
+        </div>
+
+        <div class="form-group">
+          <label>Avatar</label>
+          <input type="file" name="avatar"/>
+        </div>
+
+        <div class="form-group" style="margin-top:50px;">
+          <label>Corpo do Artigo</label>
+          <div class="froala-editor"></div>
+        </div> -->
       </div>
-
-      <div class="form-group">
-        <label>Avatar</label>
-        <input type="file" name="avatar"/>
-      </div>
-
-      <div class="form-group" style="margin-top:50px;">
-        <label>Corpo do Artigo</label>
-        <div class="froala-editor"></div>
-      </div> -->
     </div>
   </div>
 </section>

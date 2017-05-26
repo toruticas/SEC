@@ -1,4 +1,4 @@
-<%= form_for(edition) do |f| %>
+<%= form_for edition, html: { class: "form-horizontal" } do |f| %>
   <% if edition.errors.any? %>
     <div id="error_explanation">
       <h2><%= pluralize(edition.errors.count, "error") %> prohibited this edition from being saved:</h2>
@@ -11,52 +11,73 @@
     </div>
   <% end %>
 
-  <div class="field">
-    <%= f.label :name %>
-    <%= f.text_field :name %>
+  <div class="form-group">
+    <%= f.label :name, class: "col-sm-2 control-label" %>
+    <div class="col-sm-9">
+      <%= f.text_field :name, class: "form-control"  %>
+    </div>
   </div>
 
-  <div class="field">
-    <%= f.label :edition %>
-    <%= f.number_field :edition %>
+  <div class="form-group">
+    <%= f.label :edition, class: "col-sm-2 control-label" %>
+    <div class="col-sm-9">
+      <%= f.number_field :edition, class: "form-control"  %>
+    </div>
   </div>
 
-  <div class="field">
-    <%= f.label :start_at %>
-    <%= f.datetime_select :start_at %>
+  <div class="form-group">
+    <%= f.label :start_at, class: "col-sm-2 control-label" %>
+    <div class="col-sm-9">
+      <%= f.datetime_select :start_at, class: "form-control"  %>
+    </div>
   </div>
 
-  <div class="field">
-    <%= f.label :end_at %>
-    <%= f.datetime_select :end_at %>
+  <div class="form-group">
+    <%= f.label :end_at, class: "col-sm-2 control-label" %>
+    <div class="col-sm-9">
+      <%= f.datetime_select :end_at, class: "form-control"  %>
+    </div>
   </div>
 
-  <div class="field">
-    <%= f.label :address %>
-    <%= f.text_area :address %>
+  <div class="form-group">
+    <%= f.label :address, class: "col-sm-2 control-label" %>
+    <div class="col-sm-9">
+      <%= f.text_area :address, class: "form-control"  %>
+    </div>
   </div>
 
-  <div class="field">
-    <%= f.label :fb_link %>
-    <%= f.text_field :fb_link %>
+  <div class="form-group">
+    <%= f.label :fb_link, class: "col-sm-2 control-label" %>
+    <div class="col-sm-9">
+      <%= f.text_field :fb_link, class: "form-control"  %>
+    </div>
   </div>
 
-  <div class="field">
-    <%= f.label :in_link %>
-    <%= f.text_field :in_link %>
+  <div class="form-group">
+    <%= f.label :in_link, class: "col-sm-2 control-label" %>
+    <div class="col-sm-9">
+      <%= f.text_field :in_link, class: "form-control"  %>
+    </div>
   </div>
 
-  <div class="field">
-    <%= f.label :mail_link %>
-    <%= f.text_field :mail_link %>
+  <div class="form-group">
+    <%= f.label :mail_link, class: "col-sm-2 control-label" %>
+    <div class="col-sm-9">
+      <%= f.text_field :mail_link, class: "form-control"  %>
+    </div>
   </div>
 
-  <div class="field">
-    <%= f.label :eesc_link %>
-    <%= f.text_field :eesc_link %>
+  <div class="form-group">
+    <%= f.label :eesc_link, class: "col-sm-2 control-label" %>
+    <div class="col-sm-9">
+      <%= f.text_field :eesc_link, class: "form-control"  %>
+    </div>
   </div>
 
-  <div class="actions">
-    <%= f.submit %>
+  <div class="row">
+    <div class="col-sm-11">
+      <%= f.submit "Salvar Evento", class: "btn btn-primary btn-md pull-right" %>
+      <%= link_to 'Ver Edição', @edition, class: "btn btn-md btn-link pull-right" %>
+    </div>
   </div>
 <% end %>
