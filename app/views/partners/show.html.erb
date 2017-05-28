@@ -1,39 +1,32 @@
-<p id="notice"><%= notice %></p>
+<section class="container">
+  <div class="row">
+    <div class="col-lg-8">
+      <%= render "index" %>
+    </div>
+    <div class="col-lg-4">
+      <div class="admin-card">
+        <h3>
+          <%= @partner.name %>
+        </h3>
 
-<p>
-  <strong>Name:</strong>
-  <%= @partner.name %>
-</p>
+        <p>
+          <%= image_tag @partner.logo %>
+        </p>
 
-<p>
-  <strong>Logo:</strong>
-  <%= @partner.logo %>
-</p>
+        <p>
+          <%= link_to @partner.link %>
+        </p>
 
-<p>
-  <strong>Link:</strong>
-  <%= @partner.link %>
-</p>
+        <p>
+          <%= @partner.description %>
+        </p>
 
-<p>
-  <strong>Description:</strong>
-  <%= @partner.description %>
-</p>
-
-<p>
-  <strong>Rowsize:</strong>
-  <%= @partner.rowsize %>
-</p>
-
-<p>
-  <strong>Colsize:</strong>
-  <%= @partner.colsize %>
-</p>
-
-<p>
-  <strong>Edition:</strong>
-  <%= @partner.edition_id %>
-</p>
-
-<%= link_to 'Edit', edit_edition_partner_path(@edition, @partner) %> |
-<%= link_to 'Back', edition_partners_path(@edition) %>
+        <p>
+          <strong>Ratio</strong>
+          <%= @partner.colsize %> :
+          <%= @partner.rowsize %>
+        </p>
+      </div>
+    </div>
+  </div>
+</section>

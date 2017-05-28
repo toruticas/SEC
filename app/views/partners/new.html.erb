@@ -1,5 +1,14 @@
-<h1>New Partner</h1>
+<section class="container">
+  <div class="row">
+    <div class="col-lg-8">
+      <%= render "index" %>
+    </div>
+    <div class="col-lg-4">
+      <div class="admin-card">
+        <h1>New Partner</h1>
 
-<%= render 'form', partner: @partner %>
-
-<%= link_to 'Back', edition_partners_path(@edition) %>
+        <%= render 'form', partner: @partner %>
+      </div>
+    </div>
+  </div>
+</section>

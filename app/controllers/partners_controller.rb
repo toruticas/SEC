@@ -29,14 +29,16 @@ class PartnersController < ApplicationController
   # POST /partners.json
   def create
     @partner = Partner.new(partner_params)
+    @partner.edition = @edition
 
     respond_to do |format|
       if @partner.save
-        format.html { redirect_to @partner, notice: "Partner was successfully created." }
-        format.json { render :show, status: :created, location: @partner }
+        format.html {
+          redirect_to [@edition, @partner],
+                      notice: "Partner was successfully created."
+        }
       else
         format.html { render :new }
-        format.json { render json: @partner.errors, status: :unprocessable_entity }
       end
     end
   end
@@ -46,11 +48,12 @@ class PartnersController < ApplicationController
   def update
     respond_to do |format|
       if @partner.update(partner_params)
-        format.html { redirect_to @partner, notice: "Partner was successfully updated." }
-        format.json { render :show, status: :ok, location: @partner }
+        format.html {
+          redirect_to [@edition, @partner],
+                      notice: "Partner was successfully updated."
+        }
       else
         format.html { render :edit }
-        format.json { render json: @partner.errors, status: :unprocessable_entity }
       end
     end
   end
@@ -60,8 +63,10 @@ class PartnersController < ApplicationController
   def destroy
     @partner.destroy
     respond_to do |format|
-      format.html { redirect_to partners_url, notice: "Partner was successfully destroyed." }
-      format.json { head :no_content }
+      format.html {
+        redirect_to edition_partners_url(@edition),
+                    notice: "Partner was successfully destroyed."
+      }
     end
   end
 
