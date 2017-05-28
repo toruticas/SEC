@@ -9,6 +9,7 @@
   </head>
 
   <body>
+    <% if admin_signed_in? %>
     <nav class="navbar navbar-default navbar-fixed-top" role="navigation">
       <div class="container">
         <div class="navbar-header">
@@ -33,9 +34,11 @@
         </div>
       </div>
     </nav>
+    <% end %>
 
     <%= yield %>
 
+    <%= custom_bootstrap_flash %>
     </body>
   </body>
 </html>

@@ -1,4 +1,4 @@
-<%= form_for [@edition, information] do |f| %>
+<%= form_for([@edition, information], html: { class: "form-horizontal" }) do |f| %>
   <% if information.errors.any? %>
     <div id="error_explanation">
       <h2><%= pluralize(information.errors.count, "error") %> prohibited this information from being saved:</h2>
@@ -11,32 +11,35 @@
     </div>
   <% end %>
 
-  <div class="field">
-    <%= f.label :title %>
-    <%= f.text_field :title %>
+  <div class="form-group">
+    <%= f.label :title, class: "col-sm-4" %>
+    <div class="col-sm-8">
+      <%= f.text_field :title, class: "form-control" %>
+    </div>
   </div>
 
-  <div class="field">
-    <%= f.label :image %>
-    <%= f.text_field :image %>
+  <div class="form-group">
+    <%= f.label :image, class: "col-sm-4" %>
+    <div class="col-sm-8">
+      <%= f.file_field :image %>
+    </div>
   </div>
 
-  <div class="field">
-    <%= f.label :description %>
-    <%= f.text_area :description %>
+  <div class="form-group">
+    <%= f.label :description, class: "col-sm-4" %>
+    <div class="col-sm-8">
+      <%= f.text_area :description, class: "form-control" %>
+    </div>
   </div>
 
-  <div class="field">
-    <%= f.label :is_main %>
-    <%= f.check_box :is_main %>
-  </div>
+  <div class="row">
+    <div class="col-lg-6" style="padding-top:5px;">
+      <%= f.check_box :is_main %>
+      <%= f.label "É a principal?" %>
+    </div>
 
-  <div class="field">
-    <%= f.label :edition_id %>
-    <%= f.text_field :edition_id %>
-  </div>
-
-  <div class="actions">
-    <%= f.submit %>
+    <div class="col-lg-6">
+      <%= f.submit class: "btn btn-primary btn-md pull-right" %>
+    </div>
   </div>
 <% end %>

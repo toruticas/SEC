@@ -1,0 +1,38 @@
+<div class="admin-card">
+  <h1>
+    Information
+    <small style="font-size:15px;margin-left:10px;">
+      <%= link_to 'New Information', new_edition_information_path(@edition), class: "btn btn-default btn-xs" %>
+    </small>
+  </h1>
+
+  <table class="table">
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Informação</th>
+        <th colspan="3"></th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <% @edition.information.each do |information| %>
+      <tr>
+        <td class="col-xs-1">
+          <%= information.id %>
+          <% if information.is_main %>
+            <i class="fa fa-check-circle text-success"></i>
+          <% end %>
+        </td>
+        <td>
+          <%= image_tag information.image, width: 25 %>
+          <%= information.title %>
+        </td>
+        <td><%= link_to 'Show', edition_information_path(@edition, information) %></td>
+        <td><%= link_to 'Edit', edit_edition_information_path(@edition, information) %></td>
+        <td><%= link_to 'Destroy', edition_information_path(@edition, information), method: :delete, data: { confirm: 'Are you sure?' } %></td>
+      </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>

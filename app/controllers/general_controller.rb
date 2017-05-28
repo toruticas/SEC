@@ -1,5 +1,7 @@
 class GeneralController < ApplicationController
   layout "admin", only: :dashboard
+
+  before_action :authenticate_admin!, only: %i(dashboard)
   after_action :track_action, except: :dashboard
 
   def blog

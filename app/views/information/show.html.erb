@@ -1,29 +1,21 @@
-<p id="notice"><%= notice %></p>
+<section class="container">
+  <div class="row">
+    <div class="col-lg-8">
+      <%= render 'index' %>
+    </div>
+    <div class="col-lg-4">
+      <div class="admin-card">
+        <%= image_tag @information.image, class: "img img-responsive" %>
 
-<p>
-  <strong>Title:</strong>
-  <%= @information.title %>
-</p>
+        <h4 style="margin-top:15px">
+          <%= @information.title %>
+        </h4>
 
-<p>
-  <strong>Image:</strong>
-  <%= @information.image %>
-</p>
 
-<p>
-  <strong>Description:</strong>
-  <%= @information.description %>
-</p>
-
-<p>
-  <strong>Is main:</strong>
-  <%= @information.is_main %>
-</p>
-
-<p>
-  <strong>Edition:</strong>
-  <%= @information.edition %>
-</p>
-
-<%= link_to 'Edit', edit_edition_information_path(@edition, @information) %> |
-<%= link_to 'Back', edition_information_index_path(@edition) %>
+        <p>
+          <%= @information.description %>
+        </p>
+      </div>
+    </div>
+  </div>
+</section>

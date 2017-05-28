@@ -8,7 +8,6 @@ class InformationController < ApplicationController
   # GET /information
   # GET /information.json
   def index
-    @information = Edition.find(params[:edition_id]).information
   end
 
   # GET /information/1
@@ -29,14 +28,16 @@ class InformationController < ApplicationController
   # POST /information.json
   def create
     @information = Information.new(information_params)
+    @information.edition = @edition
 
     respond_to do |format|
       if @information.save
-        format.html { redirect_to @information, notice: "Information was successfully created." }
-        format.json { render :show, status: :created, location: @information }
+        format.html {
+          redirect_to [@edition, @information],
+          notice: "Information was successfully created."
+        }
       else
         format.html { render :new }
-        format.json { render json: @information.errors, status: :unprocessable_entity }
       end
     end
   end
@@ -46,11 +47,12 @@ class InformationController < ApplicationController
   def update
     respond_to do |format|
       if @information.update(information_params)
-        format.html { redirect_to @information, notice: "Information was successfully updated." }
-        format.json { render :show, status: :ok, location: @information }
+        format.html {
+          redirect_to [@edition, @information],
+          notice: "Information was successfully updated."
+        }
       else
         format.html { render :edit }
-        format.json { render json: @information.errors, status: :unprocessable_entity }
       end
     end
   end
@@ -60,7 +62,10 @@ class InformationController < ApplicationController
   def destroy
     @information.destroy
     respond_to do |format|
-      format.html { redirect_to information_index_url, notice: "Information was successfully destroyed." }
+      format.html {
+        redirect_to edition_information_index_url(@edition),
+        notice: "Information was successfully destroyed."
+      }
       format.json { head :no_content }
     end
   end

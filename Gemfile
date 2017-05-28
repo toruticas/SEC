@@ -31,6 +31,7 @@ gem "carrierwave", "~> 1.0" # File upload
 gem "figaro"                # Manage secrets configs
 gem 'devise'
 gem "wysiwyg-rails"
+gem "toastr-rails"
 
 # Tracking
 gem 'ahoy_matey'

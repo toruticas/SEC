@@ -1,6 +1,14 @@
-<h1>Editing Information</h1>
+<section class="container">
+  <div class="row">
+    <div class="col-lg-8">
+      <%= render 'index' %>
+    </div>
+    <div class="col-lg-4">
+      <div class="admin-card">
+        <h1>Editing Information</h1>
 
-<%= render 'form', information: @information %>
-
-<%= link_to 'Show', edition_information_path(@edition, @information) %> |
-<%= link_to 'Back', edition_information_index_path(@edition) %>
+        <%= render 'form', information: @information %>
+      </div>
+    </div>
+  </div>
+</section>

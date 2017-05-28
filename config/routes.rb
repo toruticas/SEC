@@ -1,6 +1,9 @@
 Rails.application.routes.draw do
-  devise_for :admins
   root to: "general#current_edition"
+  devise_for :admins, controllers: {
+    sessions: 'admins/sessions'
+  }
+
 
   get "about", to: "general#information"
   get "blog", to: "general#blog"
