@@ -1,44 +1,44 @@
-<p id="notice"><%= notice %></p>
+<section class="container">
+  <div class="row">
+    <div class="col-lg-7">
+      <%= render 'index', hide_fields: true %>
+    </div>
 
-<p>
-  <strong>Name:</strong>
-  <%= @event.name %>
-</p>
+    <div class="col-lg-5">
+      <div class="admin-card">
+        <h3>
+          <%= @event.name %>
+        </h3>
 
-<p>
-  <strong>Image:</strong>
-  <%= @event.image %>
-</p>
+        <p>
+          <%= image_tag @event.image, class: "img img-responsive" %>
+        </p>
 
-<p>
-  <strong>Brief:</strong>
-  <%= @event.brief %>
-</p>
+        <p>
+          <strong>Brief</strong><br>
+          <%= @event.brief %>
+        </p>
 
-<p>
-  <strong>Description:</strong>
-  <%= @event.description %>
-</p>
+        <p>
+          <strong>Description</strong><br>
+          <%= @event.description %>
+        </p>
 
-<p>
-  <strong>Start at:</strong>
-  <%= @event.start_at %>
-</p>
+        <p>
+          <strong>Start at:</strong>
+          <%= @event.start_at %>
+        </p>
 
-<p>
-  <strong>End at:</strong>
-  <%= @event.end_at %>
-</p>
+        <p>
+          <strong>End at:</strong>
+          <%= @event.end_at %>
+        </p>
 
-<p>
-  <strong>Edition:</strong>
-  <%= @event.edition %>
-</p>
-
-<p>
-  <strong>Event category:</strong>
-  <%= @event.event_category %>
-</p>
-
-<%= link_to 'Edit', edit_edition_event_path(@edition, @event) %> |
-<%= link_to 'Back', edition_events_path(@edition) %>
+        <p>
+          <strong>Event category:</strong>
+          <%= @event.event_category.name if @event.event_category %>
+        </p>
+      </div>
+    </div>
+  </div>
+</section>

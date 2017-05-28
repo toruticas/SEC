@@ -1,0 +1,45 @@
+<div class="admin-card">
+  <h1>
+    Events
+    <small style="font-size:15px;margin-left:10px;">
+      <%= link_to 'New Event', new_edition_event_path(@edition), class: "btn btn-default btn-xs" %>
+    </small>
+  </h1>
+
+  <table class="table">
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Name</th>
+        <th>Start at</th>
+        <th>End at</th>
+        <% unless hide_fields %>
+          <th>Event category</th>
+        <% end %>
+        <th colspan="3"></th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <% @edition.events.each do |event| %>
+      <tr>
+        <td><%= event.id %></td>
+        <td>
+          <%= image_tag event.image, width: 25 %>
+          <%= event.name %>
+        </td>
+        <td><%= event.start_at.strftime("%d/%m/%Y %H:%M") %></td>
+        <td><%= event.end_at.strftime("%d/%m/%Y %H:%M") %></td>
+        <td>
+          <% unless hide_fields %>
+            <%= event.event_category.name if event.event_category %>
+          <% end %>
+        </td>
+        <td><%= link_to 'Show', edition_event_path(@edition, event) %></td>
+        <td><%= link_to 'Edit', edit_edition_event_path(@edition, event) %></td>
+        <td><%= link_to 'Destroy', edition_event_path(@edition, event), method: :delete, data: { confirm: 'Are you sure?' } %></td>
+      </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>

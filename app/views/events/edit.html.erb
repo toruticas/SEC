@@ -1,6 +1,15 @@
-<h1>Editing Event</h1>
+<section class="container">
+  <div class="row">
+    <div class="col-lg-7">
+      <%= render 'index', hide_fields: true %>
+    </div>
 
-<%= render 'form', event: @event %>
+    <div class="col-lg-5">
+      <div class="admin-card">
+        <h3>Editing Event</h3>
 
-<%= link_to 'Show', edition_event_path(@edition, @event) %> |
-<%= link_to 'Back', edition_events_path(@edition) %>
+        <%= render 'form', event: @event %>
+      </div>
+    </div>
+  </div>
+</section>
