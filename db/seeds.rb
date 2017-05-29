@@ -290,3 +290,8 @@ Article.create([
     remote_avatar_url: "http://lorempixel.com/400/300/",
   },
 ])
+
+Admin.create([
+  {email: "toruticas@gmail.com", password: "q1w2e3r4"},
+  {email: "lorem@ipsum.com", password: "12345678"},
+])
