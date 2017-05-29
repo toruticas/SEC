@@ -1,12 +1,16 @@
 <div class="container">
-  <p id="notice"><%= notice %></p>
+  <div class="row">
+    <div class="col-lg-12">
+      <div class="admin-card">
+        <h1>
+          Articles
+          <small>
+            <%= link_to "Adicionar Artigo", new_article_path, class: "btn btn-xs btn-default" %>
+          </small>
+        </h1>
 
-  <h1>
-    Articles
-    <small>
-      <%= link_to "Adicionar Artigo", new_article_path, class: "btn btn-xs btn-default" %>
-    </small>
-  </h1>
-
-  <%= articles_grid_tag @articles %>
+        <%= articles_grid_tag @articles %>
+      </div>
+    </div>
+  </div>
 </div>

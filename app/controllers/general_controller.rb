@@ -57,7 +57,17 @@ class GeneralController < ApplicationController
       previous: Ahoy::Event.where(name: "Viewed /previous_editions").size,
       schedule: Ahoy::Event.where(name: "Viewed /events").size,
     }
-    @line_chart = Ahoy::Event.where("name LIKE ?", "%Viewed general%").group_by_minute(:time).count
+    case params[:line_chart]
+    when "all"
+      @line_chart = Visit.group_by_month(:started_at, last: 12).count
+      @period = "all"
+    when "week"
+      @line_chart = Visit.group_by_day(:started_at, last: 7).count
+      @period = "week"
+    else
+      @line_chart = Visit.group_by_hour(:started_at, last: 24).count
+      @period = "24"
+    end
 
     @plataform = {}
     @plataform[:mobile] = Ahoy::Event.where(name: "PLATFORM=$MOBILE").size
@@ -70,6 +80,7 @@ class GeneralController < ApplicationController
   protected
 
   def track_action
+    ahoy.track_visit unless current_visit
     ahoy.track "Viewed /#{action_name}"
     ahoy.track "PLATFORM=#{mobile_device? ? "$MOBILE" : "$DESKTOP"}"
   end

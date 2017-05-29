@@ -61,50 +61,80 @@
   </div>
 
   <div class="row">
-    <div class="col-lg-3">
-      <div class="admin-card">
-        <%= link_to edit_edition_path(@edition) do %>
-          <h1 style="padding-top:7px;text-align:center;">Atualizar</h1>
-        <% end %>
-      </div>
-    </div>
-
-    <div class="col-lg-3">
-      <div class="admin-card">
-        <%= link_to edition_information_index_path(@edition) do %>
-          <h1 style="padding-top:7px;text-align:center;">Informações</h1>
-        <% end %>
-      </div>
-    </div>
-
-    <div class="col-lg-3">
-      <div class="admin-card">
-        <%= link_to edition_events_path(@edition) do %>
-          <h1 style="padding-top:7px;text-align:center;">Programação</h1>
-        <% end %>
-      </div>
-    </div>
-
-    <div class="col-lg-3">
-      <div class="admin-card">
-        <%= link_to edition_partners_path(@edition) do %>
-          <h1 style="padding-top:7px;text-align:center;">Parceiros</h1>
-        <% end %>
-      </div>
-    </div>
-  </div>
-
-  <div class="row">
     <div class="col-lg-12">
       <div class="admin-card">
         <div class="row">
           <% @edition.edition_images.each do |record| %>
           <div class="col-lg-4">
-            <%= image_tag record.image, class: "img img-responsive" %>
+            <%= link_to "/admin/editions/#{@edition.id}/upload_image/#{record.id}",
+                        method: :delete,
+                        data: { confirm: 'Você deseja realmente excluir esta imagem?' } do %>
+              <%= image_tag record.image, class: "img img-responsive" %>
+            <% end %>
           </div>
           <% end %>
+
+          <div class="col-lg-4">
+            <h1 id="add-img-btn" style="margin:20px 0;padding: 40px 30px;background-color:#CCC">
+              Adicionar Imagem
+            </h1>
+          </div>
         </div>
       </div>
     </div>
   </div>
+
+  <div class="row">
+    <div class="col-lg-3">
+      <div class="admin-card-button">
+        <%= link_to "Atualizar Edição", edit_edition_path(@edition), class: "btn btn-lg btn-default btn-block" %>
+      </div>
+    </div>
+
+    <div class="col-lg-3">
+      <div class="admin-card-button">
+        <%= link_to "Informações", edition_information_index_path(@edition), class: "btn btn-lg btn-default btn-block" %>
+      </div>
+    </div>
+
+    <div class="col-lg-3">
+      <div class="admin-card-button">
+        <%= link_to "Programação", edition_events_path(@edition), class: "btn btn-lg btn-default btn-block" %>
+      </div>
+    </div>
+
+    <div class="col-lg-3">
+      <div class="admin-card-button">
+        <%= link_to "Parceiros", edition_partners_path(@edition), class: "btn btn-lg btn-default btn-block" %>
+      </div>
+    </div>
+  </div>
+
+  <div class="row" style="margin-top:40px;">
+    <div class="col-lg-3 col-lg-offset-9">
+      <div class="admin-card-button" style="padding:0;">
+        <%= link_to 'Excluir Edição',
+                    @edition,
+                    method: :delete,
+                    class: "btn btn-lg btn-danger btn-block",
+                    style: "padding: 20px;",
+                    data: { confirm: 'Are you sure?' } %>
+      </div>
+    </div>
+  </div>
+
+  <form id="add-img-form" action="<%= upload_image_edition_path @edition %>" method="post" enctype="multipart/form-data">
+    <%= hidden_field_tag :authenticity_token, form_authenticity_token -%>
+    <input id="add-img-input" type="file" name="edition_image_file" style="display:none"/>
+  </form>
 </section>
+
+<script type="text/javascript">
+  $("#add-img-btn").on("click", function(event) {
+    $("#add-img-input").trigger("click");
+  })
+
+  $("#add-img-input").change(function(){
+    $("#add-img-form").submit()
+  });
+</script>

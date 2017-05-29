@@ -1,6 +1,6 @@
 class EditionsController < ApplicationController
   before_action :authenticate_admin!
-  before_action :set_edition, only: %i(show edit update destroy)
+  before_action :set_edition, except: %i(index new create)
 
   layout "admin"
 
@@ -34,10 +34,8 @@ class EditionsController < ApplicationController
     respond_to do |format|
       if @edition.save
         format.html { redirect_to @edition, notice: "Edition was successfully created." }
-        format.json { render :show, status: :created, location: @edition }
       else
         format.html { render :new }
-        format.json { render json: @edition.errors, status: :unprocessable_entity }
       end
     end
   end
@@ -48,10 +46,8 @@ class EditionsController < ApplicationController
     respond_to do |format|
       if @edition.update(edition_params)
         format.html { redirect_to @edition, notice: "Edition was successfully updated." }
-        format.json { render :show, status: :ok, location: @edition }
       else
         format.html { render :edit }
-        format.json { render json: @edition.errors, status: :unprocessable_entity }
       end
     end
   end
@@ -62,7 +58,27 @@ class EditionsController < ApplicationController
     @edition.destroy
     respond_to do |format|
       format.html { redirect_to editions_url, notice: "Edition was successfully destroyed." }
-      format.json { head :no_content }
+    end
+  end
+
+  def upload_image
+    @image = @edition.edition_images.new
+    @image.image = params[:edition_image_file]
+    puts "\n\n\n#{params[:edition_image_file]}\n\n\n"
+    respond_to do |format|
+      if @image.save
+        format.html { redirect_to @edition, notice: "Image uploaded successfully" }
+      else
+        format.html { redirect_to @edition, notice: "ERROR" }
+      end
+    end
+  end
+
+  def remove_image
+    @image = @edition.edition_images.find(params[:img_id])
+    @image.destroy
+    respond_to do |format|
+      format.html { redirect_to @edition, notice: "Image was successfully destroyed." }
     end
   end
 

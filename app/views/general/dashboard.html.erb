@@ -4,18 +4,7 @@
       <div class="admin-card row-3">
         <h4 style="margin-right:0px;margin-bottom:30px;">
           <i class="fa fa-users" style="margin-right:5px;"></i>
-          Visitantes
-          <small style="margin-left:5px;margin-top:-3px;">
-            <button class="btn btn-primary btn-xs">
-              Dia
-            </button>
-            <button class="btn btn-default btn-xs">
-              Semana
-            </button>
-            <button class="btn btn-default btn-xs">
-              Tudo
-            </button>
-          </small>
+          Páginas Visitadas
         </h4>
         <table class="table">
           <tr>
@@ -82,23 +71,19 @@
     <div class="col-lg-8">
       <div class="row">
         <div class="col-lg-6">
-          <div class="admin-card row-1" align="center">
-            <%= link_to new_article_path do %>
-            <h1 style="margin-left:10px;margin-top:20px;">
+          <div class="admin-card-button row-1" align="center">
+            <%= link_to new_article_path, class: "btn btn-lg btn-default btn-block" do %>
               <i class="fa fa-newspaper-o"></i>
               Adicionar Artigo
-            </h1>
             <% end %>
           </div>
         </div>
 
         <div class="col-lg-6">
-          <div class="admin-card row-1" align="center">
-            <%= link_to edition_path(@current_edition) do %>
-            <h1 style="margin-left:10px;margin-top:20px;">
+          <div class="admin-card-button row-1" align="center">
+            <%= link_to edition_path(@current_edition), class: "btn btn-lg btn-default btn-block" do %>
               <i class="fa fa-bullseye"></i>
               Edição Atual
-            </h1>
             <% end %>
           </div>
         </div>
@@ -109,15 +94,15 @@
               <i class="fa fa-bookmark-o"></i>
               Total de Visítas
               <small style="margin-left:10px;margin-top:-3px;">
-                <button class="btn btn-primary btn-xs">
-                  Últimas 24h
-                </button>
-                <button class="btn btn-default btn-xs">
-                  Última Semana
-                </button>
-                <button class="btn btn-default btn-xs">
-                  Todas as Visitas
-                </button>
+                <%= link_to "Últimas 24h",
+                            {line_chart: "24"},
+                            {class: "btn btn-#{@period == "24" ? "primary" : "default"} btn-xs"} %>
+                <%= link_to "Última Semana",
+                            {line_chart: "week"},
+                            {class: "btn btn-#{@period == "week" ? "primary" : "default"} btn-xs"} %>
+                <%= link_to "Todas as Visitas",
+                            {line_chart: "all"},
+                            {class: "btn btn-#{@period == "all" ? "primary" : "default"} btn-xs"} %>
               </small>
             </h4>
             <%= line_chart @line_chart %>

@@ -13,6 +13,7 @@ Rails.application.routes.draw do
 
   get "admin", to: "general#dashboard"
 
+
   resources :articles
 
   scope '/admin' do
@@ -20,6 +21,11 @@ Rails.application.routes.draw do
       resources :events
       resources :information
       resources :partners
+
+      member do
+        post "upload_image"
+        delete "upload_image/:img_id", to: "editions#remove_image"
+      end
     end
   end
   # For details on the DSL available within this file, see http://guides.rubyonrails.org/routing.html

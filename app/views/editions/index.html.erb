@@ -8,7 +8,7 @@
         <%= link_to 'New Edition', new_edition_path, class: "btn btn-xs btn-default" %>
       </h1>
 
-      <table class="table">
+      <table class="table table-hover table-anchor">
         <thead>
           <tr>
             <th>
@@ -43,20 +43,16 @@
                 <% end %>
               </a>
             </th>
-            <th colspan="3"></th>
           </tr>
         </thead>
 
         <tbody>
           <% @editions.each do |edition| %>
-          <tr>
+          <tr onclick="window.location = '<%= edition_path(edition) %>'">
             <td><%= edition.name %></td>
             <td><%= edition.edition %></td>
             <td><%= edition.start_at.strftime("%d/%m/%Y %H:%M") %></td>
             <td><%= edition.end_at.strftime("%d/%m/%Y %H:%M") %></td>
-            <td><%= link_to 'Show', edition %></td>
-            <td><%= link_to 'Edit', edit_edition_path(edition) %></td>
-            <td><%= link_to 'Destroy', edition, method: :delete, data: { confirm: 'Are you sure?' } %></td>
           </tr>
           <% end %>
         </tbody>
