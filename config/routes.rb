@@ -1,9 +1,10 @@
 Rails.application.routes.draw do
   root to: "general#current_edition"
   devise_for :admins, controllers: {
-    sessions: 'admins/sessions'
+    sessions: "admins/sessions",
+    passwords: "admins/passwords",
+    registrations: "admins/registrations"
   }
-
 
   get "about", to: "general#information"
   get "blog", to: "general#blog"
@@ -16,7 +17,8 @@ Rails.application.routes.draw do
 
   resources :articles
 
-  scope '/admin' do
+  scope "/admin" do
+    resources :users
     resources :editions do
       resources :events
       resources :information

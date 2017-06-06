@@ -1,0 +1,35 @@
+<div class="admin-card">
+  <h1>
+    Administradores
+    <small style="font-size:15px;margin-left:10px;">
+      <%= link_to 'New Information', new_user_path, class: "btn btn-default btn-xs" %>
+    </small>
+  </h1>
+
+  <table class="table">
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Email</th>
+        <th>Último Login</th>
+        <th>Nº de Logins</th>
+        <th colspan="2"></th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <% @admins.each do |admin| %>
+      <tr>
+        <td class="col-xs-1">
+          <%= admin.id %>
+        </td>
+        <td><%= admin.email %></td>
+        <td><%= admin.last_sign_in_at %></td>
+        <td><%= admin.sign_in_count %></td>
+        <td><%= link_to 'Change Password', edit_user_path(admin), data: { confirm: 'Are you sure?' } %></td>
+        <td><%= link_to 'Destroy', user_path(admin), method: :delete, data: { confirm: 'Are you sure?' } %></td>
+      </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>

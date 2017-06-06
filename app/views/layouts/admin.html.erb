@@ -30,6 +30,17 @@
           <ul class="nav navbar-nav navbar-right">
             <%= menu_item "Blog", articles_path %>
             <%= menu_item "Edições", editions_path %>
+            <%= menu_item "Usuários", users_path %>
+            <%= drop_down "<i class=\"fa fa-user\"></i>".html_safe do %>
+              <%= menu_item edit_admin_registration_path do %>
+                <i class="fa fa-key"></i> Alterar Senha
+              <% end %>
+              <li>
+                <%= link_to destroy_admin_session_path, method: :delete do %>
+                  <i class="fa fa-power-off"></i> Encerrar Sessão
+                <% end %>
+              </li>
+            <% end %>
           </ul>
         </div>
       </div>
