@@ -49,8 +49,8 @@
 //= require plugins/url.min.js
 // require plugins/video.min.js
 //= require toastr
-
-
+//= require sweetalert2
+//= require sweet-alert2-rails
 
 function setModalMaxHeight(element) {
   this.$element     = $(element);

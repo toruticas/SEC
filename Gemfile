@@ -32,6 +32,8 @@ gem "figaro"                # Manage secrets configs
 gem 'devise'
 gem "wysiwyg-rails"
 gem "toastr-rails"
+gem 'rails-assets-sweetalert2', '~> 5.1.1', source: 'https://rails-assets.org'
+gem 'sweet-alert2-rails'
 
 # Tracking
 gem 'ahoy_matey'
