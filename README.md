@@ -114,6 +114,29 @@ server {
 }
 ```
 
+### Production mode
+
+Instalar o mysql e iniciar o serviço do mysql
+```
+apt-get install mysql-server
+service mysql start
+```
+
+Gerar secrets e adicionar ele e as configurações do banco em config/application.yml
+```
+RAILS_ENV=production rake secret
+```
+
+Compilar os assets
+```
+RAILS_ENV=production bundle exec rake assets:clean assets:precompile
+```
+
+Rodar o bootstrap do banco de dados
+```
+RAILS_ENV=production rake db:create db:migrate db:seed
+```
+
 ### Finalizando
 
 Não se esqueça de instalar as dependências da aplicação através do bundler e rodas as migrações.

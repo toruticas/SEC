@@ -123,6 +123,7 @@ GEM
     mini_portile2 (2.1.0)
     minitest (5.10.1)
     multi_json (1.12.1)
+    mysql2 (0.4.6)
     nio4r (2.0.0)
     nokogiri (1.7.1)
       mini_portile2 (~> 2.1.0)
@@ -247,6 +248,7 @@ DEPENDENCIES
   jquery-rails
   less-rails
   listen (~> 3.0.5)
+  mysql2
   photoswipe-rails (~> 4.1, >= 4.1.1)
   puma (~> 3.0)
   rails (~> 5.0.0)

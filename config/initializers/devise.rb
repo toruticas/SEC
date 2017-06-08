@@ -6,7 +6,7 @@ Devise.setup do |config|
   # confirmation, reset password and unlock tokens in the database.
   # Devise will use the `secret_key_base` as its `secret_key`
   # by default. You can change it below and use your own secret key.
-  # config.secret_key = '27e1a368ef0ed33fd9cc13c00b256837d7306caf03ce7393067687bc201670e5117258dd07daf6ec0c8a3fad249e2ad9eabc1fcdf2502946cd982337a12fa472'
+  config.secret_key = ENV["secret_hash"]
 
   # ==> Mailer Configuration
   # Configure the e-mail address which will be shown in Devise::Mailer,
