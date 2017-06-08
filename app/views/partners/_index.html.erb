@@ -1,8 +1,8 @@
 <div class="admin-card">
   <h1>
-    Partners
+    Parceiros
     <small style="font-size:15px;margin-left:10px;">
-      <%= link_to 'New Partner', new_edition_partner_path(@edition), class: "btn btn-default btn-xs" %>
+      <%= link_to 'Novo Parceiro', new_edition_partner_path(@edition), class: "btn btn-default btn-xs" %>
     </small>
   </h1>
 
@@ -10,7 +10,7 @@
     <thead>
       <tr>
         <th>#</th>
-        <th>Name</th>
+        <th>Nome</th>
         <th>Link</th>
         <th>Ratio</th>
         <th colspan="3"></th>
@@ -30,9 +30,9 @@
           <%= partner.colsize %> :
           <%= partner.rowsize %>
         </td>
-        <td><%= link_to 'Show', edition_partner_path(@edition, partner) %></td>
-        <td><%= link_to 'Edit', edit_edition_partner_path(@edition, partner) %></td>
-        <td><%= link_to 'Destroy', edition_partner_path(@edition, partner), method: :delete, data: { confirm: 'Are you sure?' } %></td>
+        <td><%= link_to 'Visualizar', edition_partner_path(@edition, partner) %></td>
+        <td><%= link_to 'Editar', edit_edition_partner_path(@edition, partner) %></td>
+        <td><%= link_to 'Excluir', edition_partner_path(@edition, partner), method: :delete, data: { confirm: 'Are you sure?' } %></td>
       </tr>
       <% end %>
     </tbody>

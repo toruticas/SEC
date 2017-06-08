@@ -1,8 +1,8 @@
 <div class="admin-card">
   <h1>
-    Events
+    Eventos
     <small style="font-size:15px;margin-left:10px;">
-      <%= link_to 'New Event', new_edition_event_path(@edition), class: "btn btn-default btn-xs" %>
+      <%= link_to 'Novo Evento', new_edition_event_path(@edition), class: "btn btn-default btn-xs" %>
     </small>
   </h1>
 
@@ -10,11 +10,11 @@
     <thead>
       <tr>
         <th>#</th>
-        <th>Name</th>
-        <th>Start at</th>
-        <th>End at</th>
+        <th>Nome</th>
+        <th>Início</th>
+        <th>Término</th>
         <% unless hide_fields %>
-          <th>Event category</th>
+          <th>Categoria</th>
         <% end %>
         <th colspan="3"></th>
       </tr>
@@ -35,9 +35,9 @@
             <%= event.event_category.name if event.event_category %>
           <% end %>
         </td>
-        <td><%= link_to 'Show', edition_event_path(@edition, event) %></td>
-        <td><%= link_to 'Edit', edit_edition_event_path(@edition, event) %></td>
-        <td><%= link_to 'Destroy', edition_event_path(@edition, event), method: :delete, data: { confirm: 'Are you sure?' } %></td>
+        <td><%= link_to 'Visualizar', edition_event_path(@edition, event) %></td>
+        <td><%= link_to 'Editar', edit_edition_event_path(@edition, event) %></td>
+        <td><%= link_to 'Excluir', edition_event_path(@edition, event), method: :delete, data: { confirm: 'Deseja realmente excluir o evento?' } %></td>
       </tr>
       <% end %>
     </tbody>

@@ -4,8 +4,8 @@
       <p id="notice"><%= notice %></p>
 
       <h1>
-        Editions
-        <%= link_to 'New Edition', new_edition_path, class: "btn btn-xs btn-default" %>
+        Edições
+        <%= link_to 'Nova Edição', new_edition_path, class: "btn btn-xs btn-default" %>
       </h1>
 
       <table class="table table-hover table-anchor">
@@ -13,7 +13,7 @@
           <tr>
             <th>
               <a href="?order=name&direction=<%= (@direction == "desc" ? "asc" : "desc") %>">
-                Name
+                Nome
                 <% if @order == "name" %>
                 <%= (@direction == "desc" ? "&#9650;" : "&#9660;").html_safe %>
                 <% end %>
@@ -21,7 +21,7 @@
             </th>
             <th>
               <a href="?order=edition&direction=<%= (@direction == "desc" ? "asc" : "desc") %>">
-                Edition
+                Edição
                 <% if @order == "edition" %>
                 <%= (@direction == "desc" ? "&#9650;" : "&#9660;").html_safe %>
                 <% end %>
@@ -29,7 +29,7 @@
             </th>
             <th>
               <a href="?order=start_at&direction=<%= (@direction == "desc" ? "asc" : "desc") %>">
-                Start at
+                Início
                 <% if @order == "start_at" %>
                 <%= (@direction == "desc" ? "&#9650;" : "&#9660;").html_safe %>
                 <% end %>
@@ -37,7 +37,7 @@
             </th>
             <th>
               <a href="?order=end_at&direction=<%= (@direction == "desc" ? "asc" : "desc") %>">
-                End at
+                Término
                 <% if @order == "end_at" %>
                 <%= (@direction == "desc" ? "&#9650;" : "&#9660;").html_safe %>
                 <% end %>

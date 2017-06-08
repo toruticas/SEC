@@ -1,8 +1,8 @@
 <div class="admin-card">
   <h1>
-    Information
+    Informações
     <small style="font-size:15px;margin-left:10px;">
-      <%= link_to 'New Information', new_edition_information_path(@edition), class: "btn btn-default btn-xs" %>
+      <%= link_to 'Nova Informação', new_edition_information_path(@edition), class: "btn btn-default btn-xs" %>
     </small>
   </h1>
 
@@ -28,9 +28,9 @@
           <%= image_tag information.image, width: 25 %>
           <%= information.title %>
         </td>
-        <td><%= link_to 'Show', edition_information_path(@edition, information) %></td>
-        <td><%= link_to 'Edit', edit_edition_information_path(@edition, information) %></td>
-        <td><%= link_to 'Destroy', edition_information_path(@edition, information), method: :delete, data: { confirm: 'Are you sure?' } %></td>
+        <td><%= link_to 'Visualizar', edition_information_path(@edition, information) %></td>
+        <td><%= link_to 'Editar', edit_edition_information_path(@edition, information) %></td>
+        <td><%= link_to 'Excluir', edition_information_path(@edition, information), method: :delete, data: { confirm: 'Are you sure?' } %></td>
       </tr>
       <% end %>
     </tbody>
