@@ -1,0 +1,17 @@
+Afazeres 08/06:
+  ✔ Tem um bugzinho na hora de editar informações @done(08/06/2017 219:46) @project(todo)
+  ☐ Nas imagens do carousel adicionar um link clickável para cada imagem
+  ☐ Melhorar o esquema da galeria de imagens
+    -> Na seção de edições anteriores sempre mostrar a possibilidade de adicionar imagens e vídeos
+  ✔ Em sobre aumentar a fonte para 40px e remove o negrito @done(08/06/2017 219:43) @project(todo)
+  ✔ Mudar a opacidade do aside em sobre para 0.9 @done(08/06/2017 219:43) @project(todo)
+  ✔ Adicionar possibilidade de editar a imagens do patrocinar @done(08/06/2017 2210:32) @project(todo)
+  ✔ Em parceiros remover o banner com o log de todos os parceiros @done(08/06/2017 219:47) @project(todo)
+  ✔ O botão de inscrição colocar a opção de ser temporário e de ser editável a exibição @done(08/06/2017 2210:17) @project(todo)
+  ✔ Remover banner dos patrocinadores das edições anteriores(em sumo ele vai ficar somente na página inicial) @done(08/06/2017 219:52) @project(todo)
+  ☐ Adicionar possibilidade de editar gratitude com o froala
+  ✔ Adicionar chaves de tradução do devise @done(08/06/2017 2210:21) @project(todo)
+
+
+feature:
+  ☐ Melhorar o esquema de contato, deixar mais explícito

@@ -12,65 +12,90 @@
   <% end %>
 
   <div class="form-group">
-    <%= f.label "Nome", class: "col-sm-2 control-label" %>
-    <div class="col-sm-9">
+    <%= f.label "Nome", class: "col-sm-3 control-label" %>
+    <div class="col-sm-8">
       <%= f.text_field :name, class: "form-control"  %>
     </div>
   </div>
 
   <div class="form-group">
-    <%= f.label "Edição", class: "col-sm-2 control-label" %>
-    <div class="col-sm-9">
+    <%= f.label "Edição", class: "col-sm-3 control-label" %>
+    <div class="col-sm-8">
       <%= f.number_field :edition, class: "form-control"  %>
     </div>
   </div>
 
   <div class="form-group">
-    <%= f.label "Início", class: "col-sm-2 control-label" %>
-    <div class="col-sm-9">
+    <%= f.label "Início", class: "col-sm-3 control-label" %>
+    <div class="col-sm-8">
       <%= f.datetime_select :start_at, class: "form-control"  %>
     </div>
   </div>
 
   <div class="form-group">
-    <%= f.label "Término", class: "col-sm-2 control-label" %>
-    <div class="col-sm-9">
+    <%= f.label "Término", class: "col-sm-3 control-label" %>
+    <div class="col-sm-8">
       <%= f.datetime_select :end_at, class: "form-control"  %>
     </div>
   </div>
 
   <div class="form-group">
-    <%= f.label "Endereço", class: "col-sm-2 control-label" %>
-    <div class="col-sm-9">
+    <%= f.label "Endereço", class: "col-sm-3 control-label" %>
+    <div class="col-sm-8">
       <%= f.text_area :address, class: "form-control"  %>
     </div>
   </div>
 
   <div class="form-group">
-    <%= f.label "FB Url", class: "col-sm-2 control-label" %>
-    <div class="col-sm-9">
+    <%= f.label "FB Url", class: "col-sm-3 control-label" %>
+    <div class="col-sm-8">
       <%= f.text_field :fb_link, class: "form-control"  %>
     </div>
   </div>
 
   <div class="form-group">
-    <%= f.label "IN Url", class: "col-sm-2 control-label" %>
-    <div class="col-sm-9">
+    <%= f.label "IN Url", class: "col-sm-3 control-label" %>
+    <div class="col-sm-8">
       <%= f.text_field :in_link, class: "form-control"  %>
     </div>
   </div>
 
   <div class="form-group">
-    <%= f.label "Email URL", class: "col-sm-2 control-label" %>
-    <div class="col-sm-9">
+    <%= f.label "Email URL", class: "col-sm-3 control-label" %>
+    <div class="col-sm-8">
       <%= f.text_field :mail_link, class: "form-control"  %>
     </div>
   </div>
 
   <div class="form-group">
-    <%= f.label "EESC Url", class: "col-sm-2 control-label" %>
-    <div class="col-sm-9">
+    <%= f.label "EESC Url", class: "col-sm-3 control-label" %>
+    <div class="col-sm-8">
       <%= f.text_field :eesc_link, class: "form-control"  %>
+    </div>
+  </div>
+
+  <div class="form-group">
+    <%= f.label "Agradecimento", class: "col-sm-3 control-label" %>
+    <div class="col-sm-8">
+      <%= f.text_area :gratitude, class: "form-control"  %>
+    </div>
+  </div>
+
+  <div class="form-group">
+    <%= f.label "Banner Parceiros", class: "col-sm-3 control-label" %>
+    <div class="col-sm-8" style="padding-top:6px">
+      <%= f.file_field :partners_banner %>
+    </div>
+  </div>
+
+  <div class="form-group">
+    <%= f.label "Inscrição", class: "col-sm-3 control-label" %>
+    <div class="col-sm-4">
+      <%= f.text_field :inscription_link, class: "form-control" %>
+    </div>
+    <div class="col-sm-4" style="padding-top:6px">
+      Está ativo?
+      <%= f.check_box :inscription_visible %>
     </div>
   </div>
 

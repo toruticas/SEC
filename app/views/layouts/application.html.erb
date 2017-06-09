@@ -28,13 +28,15 @@
         </div>
         <div class="navbar-collapse collapse">
           <ul class="nav navbar-nav navbar-right">
-            <li>
-              <a href="#external-link">
-                <button type="button" name="button" class="btn btn-sm btn-warning">
-                  Inscrição
-                </button>
-              </a>
-            </li>
+            <% if @edition.inscription_visible %>
+              <li>
+                <%= link_to "http://#{@edition.inscription_link}" do %>
+                  <button type="button" name="button" class="btn btn-sm btn-warning">
+                    Inscrição
+                  </button>
+                <% end %>
+              </li>
+            <% end %>
             <%= menu_item "Sobre", about_path %>
             <%= menu_item "Programação", schedule_path %>
             <%= menu_item "Parceiros", partners_path %>

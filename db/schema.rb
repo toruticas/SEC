@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20170523231655) do
+ActiveRecord::Schema.define(version: 20170609012448) do
 
   create_table "admins", force: :cascade do |t|
     t.string   "email",                  default: "", null: false
@@ -66,9 +66,12 @@ ActiveRecord::Schema.define(version: 20170523231655) do
     t.string   "in_link"
     t.string   "mail_link"
     t.string   "eesc_link"
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
+    t.datetime "created_at",          null: false
+    t.datetime "updated_at",          null: false
     t.text     "gratitude"
+    t.string   "inscription_link"
+    t.boolean  "inscription_visible"
+    t.string   "partners_banner"
   end
 
   create_table "event_categories", force: :cascade do |t|
