@@ -38,6 +38,7 @@ class GeneralController < ApplicationController
 
   def previous_editions
     e = Edition.last
+    @edition = Edition.last
     @last_edition = { edition: e.edition, gallery: e.gallery.map {|item| item.image.url } }
     @editions = {}
 
