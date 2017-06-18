@@ -9,8 +9,16 @@
   <%= gallery_board(@last_edition[:edition], @last_edition[:gallery]) do |header, image| %>
     <div class="row" align="center">
       <div class="col-lg-12"><%= header %></div>
-      <div class="col-lg-6"><%= image %></div>
-      <div class="col-lg-6"><%= image_tag "youtube", class: "img img-responsive" %></div>
+      <% if @edition.youtube_id.to_s.empty? %>
+        <div class="col-lg-12"><%= image %></div>
+      <% else %>
+        <div class="col-lg-6"><%= image %></div>
+        <div class="col-lg-6">
+          <iframe id="ytplayer" type="text/html" height="360" frameborder="0"
+            src="https://www.youtube.com/embed/<%= @edition.youtube_id %>?origin=http://sec.eesc.usp.br">
+          </iframe>
+        </div>
+      <% end %>
     </div>
   <% end %>
 

@@ -1,14 +1,16 @@
 class ArticlesController < ApplicationController
   before_action :authenticate_admin!, except: %i(show)
   before_action :set_article, only: %i(show edit update destroy)
-  before_action :set_edition
+  before_action :set_edition, only: %i(index show)
 
   layout "admin", except: %i(show)
 
   # GET /articles
   # GET /articles.json
   def index
+    @edition = Edition.last
     @articles = Article.all.order(:created_at)
+    puts "\n\n\n\n#{@edition}\n\n\n"
   end
 
   # GET /articles/1
@@ -67,6 +69,11 @@ class ArticlesController < ApplicationController
   end
 
   private
+
+  # Use callbacks to share common setup or constraints between actions.
+  def set_edition
+    @edition = Edition.last
+  end
 
   # Use callbacks to share common setup or constraints between actions.
   def set_event

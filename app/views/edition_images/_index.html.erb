@@ -1,0 +1,33 @@
+<div class="admin-card">
+  <h1>
+    Imagens do Slider
+    <small style="font-size:15px;margin-left:10px;">
+      <%= link_to 'Nova Imagem', new_edition_edition_image_path(@edition), class: "btn btn-default btn-xs" %>
+    </small>
+  </h1>
+
+  <table class="table">
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Link</th>
+        <th></th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <% @edition.edition_images.each do |image| %>
+      <tr>
+        <td>
+          <%= image_tag image.image, width: 25 %>
+          <%= image.id %>
+        </td>
+        <td><%= image.link %></td>
+        <td><%= link_to 'Visualizar', edition_edition_image_path(@edition, image) %></td>
+        <td><%= link_to 'Editar', edit_edition_edition_image_path(@edition, image) %></td>
+        <td><%= link_to 'Excluir', edition_edition_image_path(@edition, image), method: :delete, data: { confirm: 'Deseja realmente excluir a imagem?' } %></td>
+      </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>

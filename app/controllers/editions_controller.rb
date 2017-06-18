@@ -63,24 +63,8 @@ class EditionsController < ApplicationController
   end
 
   def upload_image
-    @image = @edition.edition_images.new
+    @image = @edition.gallery.new
     @image.image = params[:edition_image_file]
-    @image.image = params[:edition_image_link]
-    puts "\n\n\n#{params[:edition_image_file]}\n\n\n"
-    respond_to do |format|
-      if @image.save
-        format.html { redirect_to @edition, notice: "Image uploaded successfully" }
-      else
-        format.html { redirect_to @edition, notice: "ERROR" }
-      end
-    end
-  end
-
-  def update_image
-    @image = @edition.edition_images.find(params[:img_id])
-    @image.image = params[:edition_image_file]
-    @image.image = params[:edition_image_link]
-    puts "\n\n\n#{params[:edition_image_file]}\n\n\n"
     respond_to do |format|
       if @image.save
         format.html { redirect_to @edition, notice: "Image uploaded successfully" }
@@ -91,7 +75,7 @@ class EditionsController < ApplicationController
   end
 
   def remove_image
-    @image = @edition.edition_images.find(params[:img_id])
+    @image = @edition.gallery.find(params[:img_id])
     @image.destroy
     respond_to do |format|
       format.html { redirect_to @edition, notice: "Image was successfully destroyed." }

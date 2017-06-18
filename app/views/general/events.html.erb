@@ -46,7 +46,7 @@
     let img = document.createElement("img")
 
     row.className = "row"
-    bottom.innerHTML = particular_event.description
+    bottom.innerHTML = particular_event.description.split("\n").join("<br>")
     bottom.className = "col-xs-12"
     top.className = "col-xs-12"
     img.src = particular_event.image.url

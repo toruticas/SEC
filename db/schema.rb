@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20170612232743) do
+ActiveRecord::Schema.define(version: 20170618080954) do
 
   create_table "admins", force: :cascade do |t|
     t.string   "email",                  default: "", null: false
@@ -73,6 +73,7 @@ ActiveRecord::Schema.define(version: 20170612232743) do
     t.string   "inscription_link"
     t.boolean  "inscription_visible"
     t.string   "partners_banner"
+    t.string   "youtube_id"
   end
 
   create_table "event_categories", force: :cascade do |t|

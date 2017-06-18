@@ -5,6 +5,7 @@ class GeneralController < ApplicationController
   after_action :track_action, except: :dashboard
 
   def blog
+    @edition = Edition.last
     @articles = Article.all.order(:created_at)
   end
 

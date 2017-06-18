@@ -96,3 +96,36 @@ h1#add-img-btn {
   padding: 40px 30px;
   background-color: #EEE;
 }
+
+.gallery-preview {
+  height: 180px;
+  width: 180px;
+  display: inline-block;
+  background-size: cover;
+  transition: all 0.5s ease;
+  text-align: center;
+  margin-bottom: 4px;
+
+  .add-icon,
+  .remove-icon {
+    transition: all 0.5s ease;
+    line-height: 180px;
+  }
+
+  .remove-icon {
+    color: rgba(0,0,0,0);
+  }
+
+  &:hover {
+    cursor: pointer;
+    -webkit-filter: grayscale(100%);
+    filter: gray;
+    opacity: 0.9;
+
+    .add-icon,
+    .remove-icon {
+      text-shadow: 1px 1px 2px black, 0 0 1em white, 0 0 0.2em white;
+      color: rgba(1,1,1,1);
+    }
+  }
+}

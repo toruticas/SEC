@@ -75,6 +75,13 @@
   </div>
 
   <div class="form-group">
+    <%= f.label "Youtube ID", class: "col-sm-3 control-label" %>
+    <div class="col-sm-8">
+      <%= f.text_field :youtube_id, class: "form-control"  %>
+    </div>
+  </div>
+
+  <div class="form-group">
     <%= f.label "Agradecimento", class: "col-sm-3 control-label" %>
     <div class="col-sm-8">
       <%= f.text_area :gratitude, class: "form-control"  %>

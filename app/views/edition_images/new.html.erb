@@ -1,0 +1,15 @@
+<section class="container">
+  <div class="row">
+    <div class="col-lg-7">
+      <%= render 'index', hide_fields: true %>
+    </div>
+
+    <div class="col-lg-5">
+      <div class="admin-card">
+        <h3>Nova Imagem</h3>
+
+        <%= render 'form', image: @image %>
+      </div>
+    </div>
+  </div>
+</section>
