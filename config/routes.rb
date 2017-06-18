@@ -26,6 +26,7 @@ Rails.application.routes.draw do
 
       member do
         post "upload_image"
+        patch "upload_image/:img_id", to: "editions#update_image"
         delete "upload_image/:img_id", to: "editions#remove_image"
       end
     end

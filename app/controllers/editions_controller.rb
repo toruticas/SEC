@@ -15,6 +15,7 @@ class EditionsController < ApplicationController
   # GET /editions/1
   # GET /editions/1.json
   def show
+    @images = @edition.edition_images.map{|r| {id: r.id, img: r.image.url, link: r.link} }.to_json
   end
 
   # GET /editions/new
@@ -64,6 +65,21 @@ class EditionsController < ApplicationController
   def upload_image
     @image = @edition.edition_images.new
     @image.image = params[:edition_image_file]
+    @image.image = params[:edition_image_link]
+    puts "\n\n\n#{params[:edition_image_file]}\n\n\n"
+    respond_to do |format|
+      if @image.save
+        format.html { redirect_to @edition, notice: "Image uploaded successfully" }
+      else
+        format.html { redirect_to @edition, notice: "ERROR" }
+      end
+    end
+  end
+
+  def update_image
+    @image = @edition.edition_images.find(params[:img_id])
+    @image.image = params[:edition_image_file]
+    @image.image = params[:edition_image_link]
     puts "\n\n\n#{params[:edition_image_file]}\n\n\n"
     respond_to do |format|
       if @image.save

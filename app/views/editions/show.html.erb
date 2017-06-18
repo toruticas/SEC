@@ -66,11 +66,7 @@
         <div class="row">
           <% @edition.edition_images.each do |record| %>
           <div class="col-lg-4">
-            <%= link_to "/admin/editions/#{@edition.id}/upload_image/#{record.id}",
-                        method: :delete,
-                        data: { confirm: 'Você deseja realmente excluir esta imagem?' } do %>
-              <%= image_tag record.image, class: "img img-responsive" %>
-            <% end %>
+            <%= image_tag record.image, class: "img img-responsive img-editable", data: { id: record.id } %>
           </div>
           <% end %>
 
@@ -122,19 +118,84 @@
       </div>
     </div>
   </div>
-
-  <form id="add-img-form" action="<%= upload_image_edition_path @edition %>" method="post" enctype="multipart/form-data">
-    <%= hidden_field_tag :authenticity_token, form_authenticity_token -%>
-    <input id="add-img-input" type="file" name="edition_image_file" style="display:none"/>
-  </form>
 </section>
 
+
+
+<div class="modal fade" tabindex="-1" role="dialog">
+  <div class="modal-dialog modal-sm" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+        <h4 class="modal-title"></h4>
+      </div>
+      <div class="modal-body">
+        <form id="add-img-form" method="post" enctype="multipart/form-data">
+          <%= hidden_field_tag :authenticity_token, form_authenticity_token -%>
+          <div class="form-group">
+            <label>Link da imagem</label>
+            <input id="edition_image_link" name="edition_image_link" type="text" class="form-control" />
+          </div>
+
+          <div class="form-group">
+            <label>Arquivo da imagem</label>
+            <input id="edition_image_file" type="file" name="edition_image_file"/>
+          </div>
+
+          <div id="remove-button-section" align="center">
+            <hr>
+
+            <%= link_to "/admin/editions/#{@edition.id}/upload_image/",
+                        id: "remove-image-button",
+                        class: "btn btn-lg btn-danger",
+                        method: :delete,
+                        data: { confirm: 'Você deseja realmente excluir esta imagem?' } do %>
+              Excluir Imagem
+            <% end %>
+          </div>
+        </form>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-default" data-dismiss="modal">
+          Fechar
+        </button>
+        <button id="submit-modal-action" type="button" class="btn btn-primary">
+          Salvar
+        </button>
+      </div>
+    </div><!-- /.modal-content -->
+  </div><!-- /.modal-dialog -->
+</div><!-- /.modal -->
+
 <script type="text/javascript">
+  var images  = <%= @images.html_safe %>;
+
+  function formInit(action) {
+    $(".modal").modal({ show: true });
+    $("#add-img-form").attr("action", action);
+    $("#remove-image-button").attr("href", action);
+    $("input[name='_method']").remove();
+  }
+
   $("#add-img-btn").on("click", function(event) {
-    $("#add-img-input").trigger("click");
+    $(".modal-title")[0].innerHTML = "Adicionar Imagem"
+    $("#remove-button-section").hide();
+    formInit("<%= upload_image_edition_path @edition %>");
+    $("#edition_image_link").attr("value", "");
+  });
+
+  $(".img-editable").on("click", function(event) {
+    var id = event.target.dataset.id
+    var selected = images.find(function(i) {i.id === id});
+    formInit("/admin/editions/<%= @edition.id %>/upload_image/" + id);
+    $(".modal-title")[0].innerHTML = "Editar Imagem";
+    $("#remove-button-section").show();
+    $("#add-img-form").append('<input type="hidden" name="_method" value="patch">');
+    $("#edition_image_link").attr("value", selected.link);
   })
 
-  $("#add-img-input").change(function(){
+  $("#submit-modal-action").on("click", function(event) {
     $("#add-img-form").submit()
   });
 </script>
