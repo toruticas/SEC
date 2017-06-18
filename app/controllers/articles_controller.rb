@@ -1,6 +1,7 @@
 class ArticlesController < ApplicationController
   before_action :authenticate_admin!, except: %i(show)
   before_action :set_article, only: %i(show edit update destroy)
+  before_action :set_edition
 
   layout "admin", except: %i(show)
 
@@ -66,6 +67,11 @@ class ArticlesController < ApplicationController
   end
 
   private
+
+  # Use callbacks to share common setup or constraints between actions.
+  def set_event
+    @event = Event.find(params[:id])
+  end
 
   # Use callbacks to share common setup or constraints between actions.
   def set_article
