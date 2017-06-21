@@ -21,8 +21,7 @@ class GeneralController < ApplicationController
 
   def information
     @edition = Edition.last
-    @information = @edition.information
-    @main = @information.find_by_is_main(true)
+    @information = @edition.information.where(is_main: false)
   end
 
   def events

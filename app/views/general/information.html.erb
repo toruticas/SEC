@@ -14,8 +14,8 @@
 
     <div class="col-lg-9">
       <article>
-        <h1><%= @main.title %></h1>
-        <div class="font-normal"><%= simple_format @main.description %></div>
+        <h1 id="information-title"><%= @information.first.title %></h1>
+        <div id="information-description" class="font-normal"><%= simple_format @information.first.description %></div>
       </article>
     </div>
   </div>
@@ -23,16 +23,15 @@
 
 <script type="text/javascript">
   var information = <%= @information.to_json.html_safe %>;
-  var selected = information.find(i => i.is_main === true)
 
-  $("#information").css('background-image', `url(${selected.image.url})`);
+  $("#information").css('background-image', `url(${information[0].image.url})`);
 
   $("#information .btn-link").on("click", function() {
     const id = $(this).data().index;
     const info = information.find(i => i.id === id);
 
     $("#information").css('background-image', `url(${info.image.url})`);
-    $("#information h1").text(info.title);
-    $("#information h2").text(info.description);
+    $("#information-title").text(info.title);
+    $("#information-description").text(info.description);
   })
 </script>

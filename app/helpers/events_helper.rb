@@ -44,7 +44,8 @@ module EventsHelper
     days = {}
 
     events.each do |event|
-      date = event.start_at.strftime("%A")
+      date = I18n.t("date.day_names")[event.start_at.strftime("%w").to_i]
+      date += " - #{event.start_at.strftime("%d/%m")}"
       hour = event.start_at.strftime("%H")
       if days[date]
         if days[date][hour]

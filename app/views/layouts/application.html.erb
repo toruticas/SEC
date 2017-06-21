@@ -54,10 +54,18 @@
           <div id="map-canvas"></div>
         </div>
         <div class="col-md-6 col-sm-12" align="center">
-          <i class="fa fa-facebook"></i>
-          <i class="fa fa-linkedin"></i>
-          <i class="fa fa-envelope"></i>
-          <%= image_tag "eesc.png", id: "eesc-logo" %>
+          <%= link_to @edition.fb_link do %>
+            <i class="fa fa-facebook"></i>
+          <% end %>
+          <%= link_to @edition.in_link do %>
+            <i class="fa fa-linkedin"></i>
+          <% end %>
+          <%= link_to @edition.mail_link do %>
+            <i class="fa fa-envelope"></i>
+          <% end %>
+          <%= link_to @edition.eesc_link do %>
+            <%= image_tag "eesc.png", id: "eesc-logo" %>
+          <% end %>
         </div>
       </div>
     </footer>
