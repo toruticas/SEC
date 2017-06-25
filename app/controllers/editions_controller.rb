@@ -82,6 +82,26 @@ class EditionsController < ApplicationController
     end
   end
 
+  def upload_supporter
+    @image = @edition.supporters.new
+    @image.image = params[:edition_image_file]
+    respond_to do |format|
+      if @image.save
+        format.html { redirect_to edition_partners_path(@edition), notice: "Image uploaded successfully" }
+      else
+        format.html { redirect_to edition_partners_path(@edition), notice: "ERROR" }
+      end
+    end
+  end
+
+  def remove_supporter
+    @image = @edition.supporters.find(params[:img_id])
+    @image.destroy
+    respond_to do |format|
+      format.html { redirect_to edition_partners_path(@edition), notice: "Image was successfully destroyed." }
+    end
+  end
+
   private
 
   # Use callbacks to share common setup or constraints between actions.

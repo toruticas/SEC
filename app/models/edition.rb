@@ -5,6 +5,7 @@ class Edition < ApplicationRecord
   has_many :event_categories
   has_many :events
   has_many :gallery
+  has_many :supporters
 
   mount_uploader :partners_banner, ImageUploader
 end
