@@ -34,25 +34,6 @@
 </div>
 
 <div id="editions" class="container">
-  <div class="row">
-    <div class="col-lg-8">
-      <h1><%= @about.title %></h1>
-      <p><%= simple_format @about.description %></p>
-    </div>
-
-    <div class="col-lg-4">
-      <%= image_tag @about.image, class: "img-responsive"%>
-    </div>
-  </div>
-
-  <hr>
-
-  <div class="row">
-    <div class="col-lg-12">
-      <h1>Notícias recentes</h1>
-    </div>
-  </div>
-
   <%= articles_list_tag @articles %>
 
   <div class="row">
@@ -61,6 +42,19 @@
         Ver todas
         <i class="fa fa-angle-double-right"></i>
       <% end %>
+    </div>
+  </div>
+
+  <hr>
+
+  <div class="row">
+    <div class="col-lg-8">
+      <h1><%= @about.title %></h1>
+      <p><%= simple_format @about.description %></p>
+    </div>
+
+    <div class="col-lg-4">
+      <%= image_tag @about.image, class: "img-responsive"%>
     </div>
   </div>
 </div>
