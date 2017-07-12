@@ -37,12 +37,16 @@ class GeneralController < ApplicationController
   end
 
   def previous_editions
-    e = Edition.last
-    @edition = Edition.last
-    @last_edition = { edition: e.edition, gallery: e.gallery.map {|item| item.image.url } }
-    @editions = {}
+    @all_editions = Edition.all[0..-2].reverse
+    @edition = @all_editions.first
 
-    Edition.all.order(edition: :desc).each do |edition|
+    @editions = {}
+    @last_edition = {
+      edition: @edition.edition,
+      gallery: @edition.gallery.map {|item| item.image.url }
+    }
+
+    @all_editions.each do |edition|
       @editions[edition.edition] = edition.gallery.map {|item| item.image.url }
     end
   end
