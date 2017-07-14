@@ -32,6 +32,6 @@
 
     $("#information").css('background-image', `url(${info.image.url})`);
     $("#information-title").text(info.title);
-    $("#information-description").text(info.description);
+    $("#information-description").html(info.description.split("\n").join("<br>"));
   })
 </script>
