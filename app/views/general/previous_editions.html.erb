@@ -24,7 +24,6 @@
 
   <div class="row">
     <% @editions.each do |edition, gallery| %>
-      <!-- RODOU HAHAHA  -->
       <% unless edition == @last_edition[:edition] %>
       <div class="col-sm-6">
         <%= gallery_board(edition, gallery) %>
@@ -77,7 +76,7 @@
 
   var openPhotoSwipe = function(gallery) {
     var pswpElement = document.querySelectorAll('.pswp')[0];
-    var items = gallery.map(item => {return { src: item, w: 800, h: 300 }});
+    var items = gallery//.map(item => {return { src: item.src, w: 800, h: 300 }});
 
     var options = {
       history: false,

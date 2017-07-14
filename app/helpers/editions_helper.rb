@@ -17,6 +17,6 @@ module EditionsHelper
   end
 
   def gallery_image_tag(edition, gallery)
-    image_tag(gallery.first, class: "img img-responsive", data: { photoswipe: edition })
+    image_tag(gallery.first[:src], class: "img img-responsive", data: { photoswipe: edition })
   end
 end

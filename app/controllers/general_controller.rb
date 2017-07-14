@@ -37,17 +37,19 @@ class GeneralController < ApplicationController
   end
 
   def previous_editions
-    @all_editions = Edition.all[0..-2].reverse
+    @all_editions = Edition.all[0..-1].reverse
     @edition = @all_editions.first
 
     @editions = {}
     @last_edition = {
       edition: @edition.edition,
-      gallery: @edition.gallery.map {|item| item.image.url }
+      gallery: @edition.gallery.map {|item| { src: item.image.url, h: item.height, w: item.width }}
     }
 
+    puts @last_edition
+
     @all_editions.each do |edition|
-      @editions[edition.edition] = edition.gallery.map {|item| item.image.url }
+      @editions[edition.edition] = edition.gallery.map {|item| { src: item.image.url, h: item.height, w: item.width }}
     end
   end
 
