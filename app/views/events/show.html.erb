@@ -36,7 +36,7 @@
 
         <p>
           <strong>Categoria:</strong>
-          <%= @event.event_category.name if @event.event_category %>
+          <%= Event::translate(@event.category) %>
         </p>
       </div>
     </div>

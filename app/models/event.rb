@@ -13,6 +13,6 @@ class Event < ApplicationRecord
   end
 
   def self.human_categories_enum
-    self.categories.keys.map {|category| self.translate(category)}
+    self.categories.keys.map.with_index {|category, index| [self.translate(category), :"#{category}"]}
   end
 end
