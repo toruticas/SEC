@@ -12,8 +12,7 @@
   <% end %>
 
   <div class="form-group">
-    <%#= f.label :title %>
-    <label>Título</label>
+    <%= f.label :title %>
     <%= f.text_field :title, class: "form-control" %>
   </div>
 
@@ -23,8 +22,7 @@
   </div>
 
   <div class="form-group" style="margin-top:50px;">
-    <%#= f.label :body %>
-    <label>Corpo do Artigo</label>
+    <%= f.label :body %>
     <div class="froala-editor"></div>
     <%= f.hidden_field :body %>
   </div>

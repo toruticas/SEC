@@ -5,17 +5,23 @@ module EventsHelper
     ids = []
 
     events.each do |event|
-      next unless event.event_category_id == category.id
+      next unless event.category == category
       images << event.image
       captions << event.name
       ids << event.id
     end
 
-    safe_join([content_tag(:h3, category.name), carousel_for(images, captions, ids)])
+    return nil if images.size == 0
+
+    safe_join([content_tag(:h3, Event::translate(category)), carousel_for(images, captions, ids)])
   end
 
   def events_carousel_for(events, category)
-    content_tag(:div, events_carousel(events, category), class: "col-lg-4")
+    sliders = events_carousel(events, category)
+
+    return nil if sliders == nil
+
+    content_tag(:div, sliders, class: "col-lg-4")
   end
 
   def get_max_columns hours

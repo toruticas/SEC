@@ -219,3 +219,61 @@ pt-BR:
       long: "%d de %B de %Y, %H:%M"
       short: "%d de %B, %H:%M"
     pm: ''
+
+  enums:
+    event:
+      categories:
+        course: Minicursos e Workshop
+        talk: Palestras
+        trip: Viagens Técnicas
+        others: Outros
+
+  activerecord:
+    models:
+      event: Evento
+      admin: Usuário
+      partner: Parceiro
+      information: Informação
+      edition: Edição
+      edition_image: Imagem
+    attributes:
+      article:
+        title: Título
+        body: Corpo do Artigo
+      event:
+        brief: Resumo
+        category: Categoria
+        description: Descrição
+        end_at: Término
+        image: Imagem
+        name: Nome
+        start_at: Início
+      admin:
+        password: Senha
+      partner:
+        name: Nome
+        description: Descrição
+        ratio: Proporção
+      information:
+        description: Descrição
+        image: Imagem
+        title: Título
+        is_main: É a principal?
+      edition:
+        name: Nome
+        edition: Edição
+        start_at: Início
+        end_at: Término
+        address: Endereço
+        fb_link: Facebook Link
+        in_link: LinkedIn Link
+        mail_link: Email Completo
+        eesc_link: EESC Link
+        youtube_id: Youtube ID
+        gratitude: Agradecimento
+        partners_banner: Banner Parceiros
+        inscription_link: Inscrição
+        inscription_visible: Está ativo?
+      edition_image:
+        image: Arquivo
+        link: URL

@@ -27,7 +27,7 @@ class GeneralController < ApplicationController
   def events
     @edition = Edition.last
     @events = @edition.events.order(:start_at)
-    @categories = @edition.event_categories
+    @categories = Event::categories.keys
   end
 
   def current_edition

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20170714002242) do
+ActiveRecord::Schema.define(version: 20170724045722) do
 
   create_table "admins", force: :cascade do |t|
     t.string   "email",                  default: "", null: false
@@ -95,6 +95,7 @@ ActiveRecord::Schema.define(version: 20170714002242) do
     t.integer  "event_category_id"
     t.datetime "created_at",        null: false
     t.datetime "updated_at",        null: false
+    t.integer  "category"
     t.index ["edition_id"], name: "index_events_on_edition_id"
     t.index ["event_category_id"], name: "index_events_on_event_category_id"
   end
