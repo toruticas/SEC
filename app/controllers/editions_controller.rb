@@ -113,7 +113,7 @@ class EditionsController < ApplicationController
   def edition_params
     params.require(:edition).permit(
       :name, :edition, :start_at, :end_at, :address, :fb_link, :in_link, :mail_link, :eesc_link,
-      :gratitude, :inscription_link, :inscription_visible, :partners_banner
+      :gratitude, :inscription_link, :inscription_visible, :partners_banner, :youtube_id
     )
   end
 end
